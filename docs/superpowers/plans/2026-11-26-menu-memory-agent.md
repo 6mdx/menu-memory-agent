@@ -3371,7 +3371,7 @@ git commit -m "feat(deploy): add health check, standalone Docker image and compo
 git push origin main
 ```
 
-- [ ] **Step 7: Deploy on Coolify (manual, in the Coolify UI)**
+- [x] **Step 7: Deploy on Coolify (manual, in the Coolify UI)**
 
 1. New resource → PostgreSQL 17. Enable daily backups. Copy its **internal** connection URL.
 2. New resource → Application → the GitHub repo, branch `main`, build pack **Dockerfile**, port 3000.
@@ -3380,14 +3380,14 @@ git push origin main
 5. Set spend caps on the Anthropic workspace and the TypeSafe organization.
 6. Add an external uptime monitor on `https://<domain>/api/health`.
 
-- [ ] **Step 8: Verify the Phase 1 exit criteria on the live URL**
+- [x] **Step 8: Verify the Phase 1 exit criteria on the live URL**
 
 1. `curl -s https://<domain>/api/health` → `{"ok":true}`.
 2. Sign in as `demo_sara`, repeat the Task 14 two-conversation sesame check.
 3. **Streaming through Traefik:** in the browser devtools Network tab, the `/api/chat` response arrives as many chunks over time (the text appears word by word), not as one block after a pause. If it arrives as one block, add `headers: { "X-Accel-Buffering": "no", "Cache-Control": "no-cache, no-transform" }` to the `createUIMessageStreamResponse` call and check that Coolify's proxy has no buffering middleware.
 4. `npm test` passes locally.
 
-- [ ] **Step 9: Commit any fixes made during deploy**
+- [x] **Step 9: Commit any fixes made during deploy**
 
 ```bash
 git add -A
