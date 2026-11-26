@@ -50,6 +50,18 @@ describe("allergies", () => {
     expect(await store.activeFacts(userId, conversationId)).toHaveLength(0);
   });
 
+  it("treats a stale removal request as new: asks again, keeps the allergy, then confirms the turn after", async () => {
+    const remove = p({ type: "allergy", action: "remove", allergen: "peanut" });
+    await proposeMemory(ctx(), p({ type: "allergy", allergen: "peanut" }));
+    await proposeMemory(ctx({ turnIndex: 2 }), remove);
+    const stale = await proposeMemory(ctx({ turnIndex: 10 }), remove);
+    expect(stale.status).toBe("needs_confirmation");
+    expect(await store.activeFacts(userId, conversationId)).toHaveLength(1);
+    const confirmed = await proposeMemory(ctx({ turnIndex: 11 }), remove);
+    expect(confirmed.status).toBe("removed");
+    expect(await store.activeFacts(userId, conversationId)).toHaveLength(0);
+  });
+
   it("reports not_found when removing an allergy that isn't stored", async () => {
     const r = await proposeMemory(ctx(), p({ type: "allergy", action: "remove", allergen: "egg" }));
     expect(r.status).toBe("not_found");

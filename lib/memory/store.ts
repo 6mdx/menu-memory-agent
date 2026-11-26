@@ -109,6 +109,15 @@ export function createStore(db: DB) {
       await db.insert(allergyRemovalRequests).values({ userId, conversationId, factId, requestedAtTurn: turn });
     },
 
+    async refreshRemovalRequest(userId: string, conversationId: string, factId: string, turn: number): Promise<void> {
+      await db.update(allergyRemovalRequests).set({ requestedAtTurn: turn })
+        .where(and(
+          eq(allergyRemovalRequests.userId, userId),
+          eq(allergyRemovalRequests.conversationId, conversationId),
+          eq(allergyRemovalRequests.factId, factId),
+        ));
+    },
+
     async findRemovalRequest(userId: string, conversationId: string, factId: string): Promise<{ requestedAtTurn: number } | null> {
       const rows = await db.select({ requestedAtTurn: allergyRemovalRequests.requestedAtTurn }).from(allergyRemovalRequests)
         .where(and(

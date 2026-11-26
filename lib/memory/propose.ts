@@ -92,11 +92,15 @@ async function removeAllergy(ctx: ProposeContext, allergen: string): Promise<Pro
   if (!existing) return { status: "not_found", message: `No stored allergy to ${allergenLabel(allergen)}.` };
 
   const request = await ctx.store.findRemovalRequest(ctx.userId, ctx.conversationId, existing.id);
-  if (request && request.requestedAtTurn < ctx.turnIndex) {
+  // A confirmation is only valid in the turn right after it was requested.
+  if (request && request.requestedAtTurn === ctx.turnIndex - 1) {
     await ctx.store.forgetFact(ctx.userId, existing.id);
     return { status: "removed", message: `Removed the ${allergenLabel(allergen)} allergy.`, factId: existing.id };
   }
   if (!request) await ctx.store.createRemovalRequest(ctx.userId, ctx.conversationId, existing.id, ctx.turnIndex);
+  else if (request.requestedAtTurn < ctx.turnIndex - 1) {
+    await ctx.store.refreshRemovalRequest(ctx.userId, ctx.conversationId, existing.id, ctx.turnIndex);
+  }
   ctx.turnState.clarified = true;
   return {
     status: "needs_confirmation",

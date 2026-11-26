@@ -98,6 +98,16 @@ describe("isolation: user B cannot touch user A's memory", () => {
     expect(await store.findRemovalRequest(bob, aliceConv, a.id)).toBeNull();
   });
 
+  it("cannot refresh A's removal request", async () => {
+    const a = await store.insertFact(alice, newFact({ type: "allergy", value: { allergen: "oat" } }));
+    await store.createRemovalRequest(alice, aliceConv, a.id, 1);
+    await store.refreshRemovalRequest(bob, aliceConv, a.id, 9);
+    await store.refreshRemovalRequest(bob, bobConv, a.id, 9);
+    expect(await store.findRemovalRequest(alice, aliceConv, a.id)).toEqual({ requestedAtTurn: 1 });
+    await store.refreshRemovalRequest(alice, aliceConv, a.id, 5);
+    expect(await store.findRemovalRequest(alice, aliceConv, a.id)).toEqual({ requestedAtTurn: 5 });
+  });
+
   it("cannot file a removal request in A's conversation", async () => {
     const a = await store.insertFact(alice, newFact({ type: "allergy", value: { allergen: "fish" } }));
     await expect(store.createRemovalRequest(bob, aliceConv, a.id, 1)).rejects.toBeInstanceOf(ConversationAccessError);
