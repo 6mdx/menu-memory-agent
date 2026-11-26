@@ -2071,7 +2071,7 @@ git commit -m "feat(memory): add pure gate with thresholds and one clarification
 - Create: `lib/memory/propose.ts`
 - Test: `tests/propose.test.ts`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 import { beforeEach, describe, expect, it } from "vitest";
@@ -2172,12 +2172,12 @@ describe("classified facts", () => {
 });
 ```
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `npx vitest run tests/propose.test.ts`
 Expected: FAIL, cannot resolve `../lib/memory/propose`.
 
-- [ ] **Step 3: Write `lib/memory/propose.ts`**
+- [x] **Step 3: Write `lib/memory/propose.ts`**
 
 ```ts
 import type { Classification, Classifier } from "./classify";
@@ -2289,12 +2289,12 @@ async function removeAllergy(ctx: ProposeContext, allergen: string): Promise<Pro
 }
 ```
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [x] **Step 4: Run the test to verify it passes**
 
 Run: `npx vitest run tests/propose.test.ts`
 Expected: PASS, 9 tests.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add lib/memory/propose.ts tests/propose.test.ts
