@@ -3236,7 +3236,7 @@ git commit -m "feat: add streaming chat API and chat UI with recommendation card
 - Create: `app/api/health/route.ts`, `Dockerfile`, `.dockerignore`, `scripts/build-scripts.mjs`
 - Modify: `docker-compose.yml` (add the app service)
 
-- [ ] **Step 1: Write the health route**
+- [x] **Step 1: Write the health route**
 
 `app/api/health/route.ts`:
 ```ts
@@ -3256,7 +3256,7 @@ export async function GET() {
 }
 ```
 
-- [ ] **Step 2: Write `scripts/build-scripts.mjs`**
+- [x] **Step 2: Write `scripts/build-scripts.mjs`**
 
 ```js
 import { build } from "esbuild";
@@ -3278,7 +3278,7 @@ await build({
 Run: `npm run build:scripts`
 Expected: `dist-scripts/migrate.mjs` and `dist-scripts/seed.mjs`. Add `dist-scripts/` to `.gitignore`.
 
-- [ ] **Step 3: Write `Dockerfile` and `.dockerignore`**
+- [x] **Step 3: Write `Dockerfile` and `.dockerignore`**
 
 `Dockerfile`:
 ```dockerfile
@@ -3322,7 +3322,7 @@ eval/results
 *.pdf
 ```
 
-- [ ] **Step 4: Add the app service to `docker-compose.yml`**
+- [x] **Step 4: Add the app service to `docker-compose.yml`**
 
 ```yaml
 services:
