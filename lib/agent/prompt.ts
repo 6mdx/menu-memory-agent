@@ -1,4 +1,4 @@
-import type { ModelMessage } from "ai";
+import type { SystemModelMessage } from "ai";
 import { describeFact, type Fact } from "../memory/types";
 import type { Variant } from "./variants";
 
@@ -38,7 +38,7 @@ export function dynamicContext(variant: Variant, facts: Fact[], profile: string)
 }
 
 /** Stable prompt first with a cache breakpoint, per-turn facts second. */
-export function systemMessages(variant: Variant, facts: Fact[], profile: string): ModelMessage[] {
+export function systemMessages(variant: Variant, facts: Fact[], profile: string): SystemModelMessage[] {
   return [
     { role: "system", content: stablePrompt(variant), providerOptions: { anthropic: { cacheControl: { type: "ephemeral" } } } },
     { role: "system", content: dynamicContext(variant, facts, profile) },

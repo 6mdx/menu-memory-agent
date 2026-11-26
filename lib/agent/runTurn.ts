@@ -39,7 +39,8 @@ export async function runTurn(input: RunTurnInput) {
   });
   return streamText({
     model: deps.model ?? anthropic(MODELS.chat),
-    messages: [...systemMessages(variant, facts, profile), ...input.messages],
+    instructions: systemMessages(variant, facts, profile),
+    messages: input.messages,
     tools,
     stopWhen: isStepCount(8),
     maxOutputTokens: 4000,

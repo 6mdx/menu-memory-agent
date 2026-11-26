@@ -2827,7 +2827,7 @@ Run: `npx auth@latest generate --config lib/auth.ts --output auth-schema.check.t
 (If the flags differ, run `npx auth@latest generate --help`.)
 Expected: a Drizzle schema file. Compare its `user`, `session`, `account` and `verification` columns with `lib/db/schema.ts`. If a column is missing from ours, add it, run `npx drizzle-kit generate --name auth_fix`, and rerun `npm test`. Delete `auth-schema.check.ts`.
 
-- [ ] **Step 5: Start a local Postgres and verify sign-up end to end**
+- [x] **Step 5: Start a local Postgres and verify sign-up end to end**
 
 Write `docker-compose.yml` now (Task 15 adds the app service):
 ```yaml
@@ -3213,7 +3213,7 @@ export default async function Home() {
 }
 ```
 
-- [ ] **Step 4: Verify locally (the Phase 1 memory check)**
+- [x] **Step 4: Verify locally (the Phase 1 memory check)**
 
 Run: `npm run typecheck` then `npm run dev`.
 In the browser, signed in as `demo_sara`:
