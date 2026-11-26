@@ -1387,7 +1387,7 @@ git commit -m "feat(db): add Postgres schema, initial migration and PGlite test 
 - Create: `lib/memory/store.ts`
 - Test: `tests/store.test.ts`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 import { beforeAll, describe, expect, it } from "vitest";
@@ -1488,12 +1488,12 @@ describe("isolation: user B cannot touch user A's memory", () => {
 });
 ```
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `npx vitest run tests/store.test.ts`
 Expected: FAIL, cannot resolve `../lib/memory/store`.
 
-- [ ] **Step 3: Write `lib/memory/store.ts`**
+- [x] **Step 3: Write `lib/memory/store.ts`**
 
 ```ts
 import { and, desc, eq, or } from "drizzle-orm";
@@ -1630,12 +1630,12 @@ export function createStore(db: DB) {
 export type Store = ReturnType<typeof createStore>;
 ```
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [x] **Step 4: Run the test to verify it passes**
 
 Run: `npx vitest run tests/store.test.ts`
 Expected: PASS, 9 tests.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add lib/memory/store.ts tests/store.test.ts

@@ -1,0 +1,132 @@
+import { and, desc, eq, or } from "drizzle-orm";
+import {
+  allergyRemovalRequests, conversations, memoryFacts, userProfileSummary,
+} from "../db/schema";
+import type { DB } from "../db/types";
+import type { Fact, NewFact } from "./types";
+
+export class FactNotFoundError extends Error {
+  constructor(id: string) { super(`No active fact ${id} for this user`); }
+}
+export class ConversationAccessError extends Error {
+  constructor(id: string) { super(`Conversation ${id} does not belong to this user`); }
+}
+
+type Row = typeof memoryFacts.$inferSelect;
+
+function toFact(r: Row): Fact {
+  return {
+    type: r.type, value: r.value, id: r.id, userId: r.userId, strength: r.strength, scope: r.scope,
+    conversationId: r.conversationId, status: r.status, supersedesId: r.supersedesId,
+    sourceQuote: r.sourceQuote, confidence: r.confidence, decidedBy: r.decidedBy, createdAt: r.createdAt,
+  } as Fact;
+}
+
+/** Every function takes userId and filters by it. There is no way to address another user's rows. */
+export function createStore(db: DB) {
+  async function ownsConversation(userId: string, conversationId: string): Promise<boolean> {
+    const rows = await db.select({ id: conversations.id }).from(conversations)
+      .where(and(eq(conversations.id, conversationId), eq(conversations.userId, userId)));
+    return rows.length > 0;
+  }
+
+  function rowValues(userId: string, f: NewFact) {
+    return {
+      userId, type: f.type, value: f.value as Record<string, unknown>, strength: f.strength, scope: f.scope,
+      conversationId: f.scope === "conversation" ? f.conversationId : null,
+      sourceQuote: f.sourceQuote, confidence: f.confidence, decidedBy: f.decidedBy,
+    };
+  }
+
+  async function assertWritable(userId: string, f: NewFact) {
+    if (f.scope === "conversation") {
+      if (!f.conversationId || !(await ownsConversation(userId, f.conversationId))) {
+        throw new ConversationAccessError(f.conversationId ?? "(missing)");
+      }
+    }
+  }
+
+  return {
+    ownsConversation,
+
+    async createConversation(userId: string): Promise<string> {
+      const [row] = await db.insert(conversations).values({ userId }).returning({ id: conversations.id });
+      return row.id;
+    },
+
+    async activeFacts(userId: string, conversationId: string): Promise<Fact[]> {
+      const rows = await db.select().from(memoryFacts).where(and(
+        eq(memoryFacts.userId, userId),
+        eq(memoryFacts.status, "active"),
+        or(eq(memoryFacts.scope, "permanent"), eq(memoryFacts.conversationId, conversationId)),
+      )).orderBy(memoryFacts.createdAt);
+      return rows.map(toFact);
+    },
+
+    /** All active facts of the user across conversations (eval fact checks). */
+    async listAllActive(userId: string): Promise<Fact[]> {
+      const rows = await db.select().from(memoryFacts)
+        .where(and(eq(memoryFacts.userId, userId), eq(memoryFacts.status, "active")))
+        .orderBy(memoryFacts.createdAt);
+      return rows.map(toFact);
+    },
+
+    async getFact(userId: string, id: string): Promise<Fact | null> {
+      const rows = await db.select().from(memoryFacts).where(and(eq(memoryFacts.id, id), eq(memoryFacts.userId, userId)));
+      return rows[0] ? toFact(rows[0]) : null;
+    },
+
+    async insertFact(userId: string, f: NewFact): Promise<Fact> {
+      await assertWritable(userId, f);
+      const [row] = await db.insert(memoryFacts).values(rowValues(userId, f)).returning();
+      return toFact(row);
+    },
+
+    async supersedeFact(userId: string, oldId: string, f: NewFact): Promise<Fact> {
+      await assertWritable(userId, f);
+      return db.transaction(async (tx) => {
+        const updated = await tx.update(memoryFacts).set({ status: "superseded" })
+          .where(and(eq(memoryFacts.id, oldId), eq(memoryFacts.userId, userId), eq(memoryFacts.status, "active")))
+          .returning({ id: memoryFacts.id });
+        if (updated.length === 0) throw new FactNotFoundError(oldId);
+        const [row] = await tx.insert(memoryFacts).values({ ...rowValues(userId, f), supersedesId: oldId }).returning();
+        return toFact(row);
+      });
+    },
+
+    async forgetFact(userId: string, id: string): Promise<boolean> {
+      const updated = await db.update(memoryFacts).set({ status: "forgotten" })
+        .where(and(eq(memoryFacts.id, id), eq(memoryFacts.userId, userId), eq(memoryFacts.status, "active")))
+        .returning({ id: memoryFacts.id });
+      return updated.length > 0;
+    },
+
+    async createRemovalRequest(userId: string, conversationId: string, factId: string, turn: number): Promise<void> {
+      if (!(await ownsConversation(userId, conversationId))) throw new ConversationAccessError(conversationId);
+      await db.insert(allergyRemovalRequests).values({ userId, conversationId, factId, requestedAtTurn: turn });
+    },
+
+    async findRemovalRequest(userId: string, conversationId: string, factId: string): Promise<{ requestedAtTurn: number } | null> {
+      const rows = await db.select({ requestedAtTurn: allergyRemovalRequests.requestedAtTurn }).from(allergyRemovalRequests)
+        .where(and(
+          eq(allergyRemovalRequests.userId, userId),
+          eq(allergyRemovalRequests.conversationId, conversationId),
+          eq(allergyRemovalRequests.factId, factId),
+        ))
+        .orderBy(desc(allergyRemovalRequests.createdAt)).limit(1);
+      return rows[0] ?? null;
+    },
+
+    async getProfile(userId: string): Promise<string> {
+      const rows = await db.select({ text: userProfileSummary.text }).from(userProfileSummary).where(eq(userProfileSummary.userId, userId));
+      return rows[0]?.text ?? "";
+    },
+
+    async setProfile(userId: string, text: string): Promise<void> {
+      await db.insert(userProfileSummary).values({ userId, text, updatedAt: new Date() })
+        .onConflictDoUpdate({ target: userProfileSummary.userId, set: { text, updatedAt: new Date() } });
+    },
+  };
+}
+
+export type Store = ReturnType<typeof createStore>;
