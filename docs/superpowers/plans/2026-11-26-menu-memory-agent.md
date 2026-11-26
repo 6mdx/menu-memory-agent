@@ -85,7 +85,7 @@ Exit criteria: live URL with login; a fact from conversation 1 is applied in con
 **Files:**
 - Create: `package.json`, `tsconfig.json`, `next.config.ts`, `vitest.config.ts`, `.env.example`, `app/layout.tsx`, `app/globals.css`, `app/page.tsx`, `public/.gitkeep`, `next-env.d.ts` (generated)
 
-- [ ] **Step 1: Write `package.json`**
+- [x] **Step 1: Write `package.json`**
 
 ```json
 {
@@ -111,7 +111,7 @@ Exit criteria: live URL with login; a fact from conversation 1 is applied in con
 
 Do **not** add `"type": "module"`: Next's standalone `server.js` is CommonJS. Because of that, `.ts` scripts run by tsx must not use top-level `await` (wrap them in `main()`); one-off scratch scripts use the `.mts` extension.
 
-- [ ] **Step 2: Install dependencies**
+- [x] **Step 2: Install dependencies**
 
 Run:
 ```bash
@@ -120,7 +120,7 @@ npm install -D typescript @types/node@22 @types/react @types/react-dom @types/pg
 ```
 Expected: both finish without `ERESOLVE` errors. `package-lock.json` is created.
 
-- [ ] **Step 3: Write `tsconfig.json`**
+- [x] **Step 3: Write `tsconfig.json`**
 
 ```json
 {
@@ -145,7 +145,7 @@ Expected: both finish without `ERESOLVE` errors. `package-lock.json` is created.
 }
 ```
 
-- [ ] **Step 4: Write `next.config.ts` and `vitest.config.ts`**
+- [x] **Step 4: Write `next.config.ts` and `vitest.config.ts`**
 
 `next.config.ts`:
 ```ts
@@ -174,7 +174,7 @@ export default defineConfig({
 });
 ```
 
-- [ ] **Step 5: Write `.env.example`**
+- [x] **Step 5: Write `.env.example`**
 
 ```bash
 # Postgres (Coolify: use the internal hostname of the Postgres resource)
@@ -194,7 +194,7 @@ SCOPE_TAU=
 SEED_DEMO_USERS=true
 ```
 
-- [ ] **Step 6: Write the minimal app shell**
+- [x] **Step 6: Write the minimal app shell**
 
 `app/layout.tsx`:
 ```tsx
@@ -261,7 +261,7 @@ input, select { border: 1px solid #cbb9a6; border-radius: 6px; padding: 6px 8px;
 
 Create an empty `public/.gitkeep` (the Dockerfile copies `public/`).
 
-- [ ] **Step 7: Verify build, typecheck and an empty test run**
+- [x] **Step 7: Verify build, typecheck and an empty test run**
 
 Run: `npm run build`
 Expected: "Compiled successfully" and `.next/standalone/server.js` exists.
@@ -270,7 +270,7 @@ Expected: no output, exit code 0.
 Run: `npx vitest run --passWithNoTests`
 Expected: "No test files found, exiting with code 0".
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add package.json package-lock.json tsconfig.json next.config.ts vitest.config.ts .env.example app public next-env.d.ts
