@@ -2880,7 +2880,7 @@ git commit -m "feat(auth): add Better Auth username login, migrate and seed scri
 - Create: `lib/ratelimit.ts`
 - Test: `tests/ratelimit.test.ts`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 import { beforeEach, describe, expect, it } from "vitest";
@@ -2926,12 +2926,12 @@ describe("checkRateLimit", () => {
 });
 ```
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `npx vitest run tests/ratelimit.test.ts`
 Expected: FAIL, cannot resolve `../lib/ratelimit`.
 
-- [ ] **Step 3: Write `lib/ratelimit.ts`**
+- [x] **Step 3: Write `lib/ratelimit.ts`**
 
 ```ts
 import { and, count, eq, gte, sql } from "drizzle-orm";
@@ -2969,12 +2969,12 @@ export async function checkRateLimit(db: DB, userId: string, conversationId: str
 }
 ```
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [x] **Step 4: Run the test to verify it passes**
 
 Run: `npx vitest run tests/ratelimit.test.ts`
 Expected: PASS, 3 tests. (The window test seeds 30 events at one timestamp; the turn-cap test uses 40 events one minute apart, so at most 10 fall in any 10-minute window.)
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add lib/ratelimit.ts tests/ratelimit.test.ts
