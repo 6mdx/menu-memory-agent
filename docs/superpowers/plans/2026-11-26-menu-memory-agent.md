@@ -2309,7 +2309,7 @@ git commit -m "feat(memory): add propose_memory write path with allergy confirma
 - Create: `lib/agent/variants.ts`, `lib/agent/prompt.ts`, `lib/agent/tools.ts`, `lib/agent/runTurn.ts`
 - Test: `tests/tools.test.ts`, `tests/prompt.test.ts`
 
-- [ ] **Step 1: Write `lib/agent/variants.ts`**
+- [x] **Step 1: Write `lib/agent/variants.ts`**
 
 ```ts
 import { type Classifier, createClaudeClassifier } from "../memory/classify";
@@ -2329,7 +2329,7 @@ export function createClassifier(variant: Variant): Classifier | null {
 }
 ```
 
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 2: Write the failing tests**
 
 `tests/prompt.test.ts`:
 ```ts
@@ -2433,12 +2433,12 @@ describe("forget_memory isolation", () => {
 });
 ```
 
-- [ ] **Step 3: Run them to verify they fail**
+- [x] **Step 3: Run them to verify they fail**
 
 Run: `npx vitest run tests/prompt.test.ts tests/tools.test.ts`
 Expected: FAIL, cannot resolve `../lib/agent/prompt` and `../lib/agent/tools`.
 
-- [ ] **Step 4: Write `lib/agent/prompt.ts`**
+- [x] **Step 4: Write `lib/agent/prompt.ts`**
 
 ```ts
 import type { ModelMessage } from "ai";
@@ -2489,7 +2489,7 @@ export function systemMessages(variant: Variant, facts: Fact[], profile: string)
 }
 ```
 
-- [ ] **Step 5: Write `lib/agent/tools.ts`**
+- [x] **Step 5: Write `lib/agent/tools.ts`**
 
 ```ts
 import { tool } from "ai";
@@ -2604,7 +2604,7 @@ export function buildTools(deps: ToolDeps) {
 }
 ```
 
-- [ ] **Step 6: Write `lib/agent/runTurn.ts`**
+- [x] **Step 6: Write `lib/agent/runTurn.ts`**
 
 ```ts
 import { anthropic } from "@ai-sdk/anthropic";
@@ -2658,14 +2658,14 @@ export async function runTurn(input: RunTurnInput) {
 }
 ```
 
-- [ ] **Step 7: Run the tests and typecheck**
+- [x] **Step 7: Run the tests and typecheck**
 
 Run: `npx vitest run tests/prompt.test.ts tests/tools.test.ts`
 Expected: PASS, 2 + 6 tests.
 Run: `npm run typecheck`
 Expected: exit 0. If `providerOptions.anthropic.effort` is rejected, run `npx ctx7@latest docs /websites/ai-sdk_dev "anthropic provider options effort"` and use the documented key; if the provider has no effort option, delete that line (Sonnet 5.5 then runs at its default effort, which only costs latency).
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add lib/agent tests/prompt.test.ts tests/tools.test.ts
