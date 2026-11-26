@@ -2989,7 +2989,7 @@ git commit -m "feat: add Postgres-backed message rate limit and turn cap"
 - Create: `lib/agent/deps.ts`, `app/api/conversations/route.ts`, `app/api/chat/route.ts`, `components/ChatApp.tsx`, `components/Chat.tsx`, `components/ItemCard.tsx`
 - Modify: `app/page.tsx` (replace)
 
-- [ ] **Step 1: Write `lib/agent/deps.ts`**
+- [x] **Step 1: Write `lib/agent/deps.ts`**
 
 ```ts
 import { getDb } from "../db/client";
@@ -3015,7 +3015,7 @@ export function getServerDeps() {
 }
 ```
 
-- [ ] **Step 2: Write the API routes**
+- [x] **Step 2: Write the API routes**
 
 `app/api/conversations/route.ts`:
 ```ts
@@ -3077,7 +3077,7 @@ export async function POST(req: Request) {
 
 (`checkRateLimit` also verifies that the conversation belongs to the user and returns 404 otherwise.)
 
-- [ ] **Step 3: Write the components**
+- [x] **Step 3: Write the components**
 
 `components/ItemCard.tsx`:
 ```tsx
@@ -3221,7 +3221,7 @@ In the browser, signed in as `demo_sara`:
 2. Click **New conversation**. Send "Recommend me a starter and a main." Expected: no sesame dishes (no hummus, falafel, shawarma wrap, peanut noodles), without repeating the allergy.
 3. Sign out, sign in as `demo_omar`, ask for a starter. Expected: hummus can appear (isolation).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add lib/agent/deps.ts app/api/conversations app/api/chat components app/page.tsx
