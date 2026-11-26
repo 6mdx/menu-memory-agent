@@ -3354,7 +3354,7 @@ volumes:
   pgdata: {}
 ```
 
-- [ ] **Step 5: Verify the image locally**
+- [x] **Step 5: Verify the image locally**
 
 Run:
 ```bash
@@ -3363,7 +3363,7 @@ curl -s http://localhost:3000/api/health
 ```
 Expected: `{"ok":true}`. `docker compose logs app` shows `migrate: done` and either `seed: created ...` or nothing (users already exist). Sign in at `http://localhost:3000` and repeat the Task 14 check.
 
-- [ ] **Step 6: Commit and push**
+- [x] **Step 6: Commit and push**
 
 ```bash
 git add app/api/health Dockerfile .dockerignore scripts/build-scripts.mjs docker-compose.yml .gitignore
