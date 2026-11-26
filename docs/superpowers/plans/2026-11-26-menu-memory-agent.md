@@ -496,7 +496,7 @@ git commit -m "feat(menu): add Spice Route Kitchen menu with Zod validation"
 - Create: `lib/memory/types.ts`
 - Test: `tests/types.test.ts`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 import { describe, expect, it } from "vitest";
@@ -545,12 +545,12 @@ describe("describeFact", () => {
 });
 ```
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `npx vitest run tests/types.test.ts`
 Expected: FAIL, cannot resolve `../lib/memory/types`.
 
-- [ ] **Step 3: Write `lib/memory/types.ts`**
+- [x] **Step 3: Write `lib/memory/types.ts`**
 
 ```ts
 import { z } from "zod";
@@ -680,12 +680,12 @@ export function preferencePhrase(f: FactInput): string {
 }
 ```
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [x] **Step 4: Run the test to verify it passes**
 
 Run: `npx vitest run tests/types.test.ts`
 Expected: PASS, 5 tests.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add lib/memory/types.ts tests/types.test.ts
