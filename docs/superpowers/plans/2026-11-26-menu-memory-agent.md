@@ -2679,7 +2679,7 @@ git commit -m "feat(agent): add tools, cached system prompt and shared runTurn"
 **Files:**
 - Create: `lib/auth.ts`, `lib/auth-client.ts`, `lib/session.ts`, `app/api/auth/[...all]/route.ts`, `app/login/page.tsx`, `scripts/seed.ts`, `scripts/migrate.ts`
 
-- [ ] **Step 1: Write `lib/auth.ts`, `lib/auth-client.ts`, `lib/session.ts`**
+- [x] **Step 1: Write `lib/auth.ts`, `lib/auth-client.ts`, `lib/session.ts`**
 
 `lib/auth.ts`:
 ```ts
@@ -2719,7 +2719,7 @@ export async function getSessionUser(headers: Headers): Promise<SessionUser | nu
 }
 ```
 
-- [ ] **Step 2: Write the auth route and the login page**
+- [x] **Step 2: Write the auth route and the login page**
 
 `app/api/auth/[...all]/route.ts`:
 ```ts
@@ -2777,7 +2777,7 @@ export default function LoginPage() {
 }
 ```
 
-- [ ] **Step 3: Write `scripts/migrate.ts` and `scripts/seed.ts`**
+- [x] **Step 3: Write `scripts/migrate.ts` and `scripts/seed.ts`**
 
 `scripts/migrate.ts`:
 ```ts
@@ -2865,7 +2865,7 @@ Expected: `migrate: done`, then `seed: created demo_sara` and `seed: created dem
 
 Run `npm run dev`, open `http://localhost:3000/login`, sign in as `demo_sara`. Expected: redirect to `/` (still the placeholder page).
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add lib/auth.ts lib/auth-client.ts lib/session.ts app/api/auth app/login scripts/migrate.ts scripts/seed.ts docker-compose.yml docker/initdb
