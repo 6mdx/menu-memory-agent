@@ -1650,7 +1650,7 @@ git commit -m "feat(memory): add user-scoped Drizzle store with isolation tests"
 - Create: `lib/agent/models.ts`, `lib/memory/questions.ts`, `lib/memory/classify.ts`, `tests/helpers/fakeClassifier.ts`
 - Test: `tests/classify.test.ts`
 
-- [ ] **Step 1: Write `lib/agent/models.ts`**
+- [x] **Step 1: Write `lib/agent/models.ts`**
 
 ```ts
 /** Pinned model ids. Stored with every eval result. */
@@ -1663,7 +1663,7 @@ export const MODELS = {
 } as const;
 ```
 
-- [ ] **Step 2: Write `lib/memory/questions.ts`**
+- [x] **Step 2: Write `lib/memory/questions.ts`**
 
 Both classifiers ask exactly these questions, so Layer 1 compares models, not prompts.
 
@@ -1704,7 +1704,7 @@ export function buildState(c: Candidate): Record<string, string> {
 }
 ```
 
-- [ ] **Step 3: Write the failing test `tests/classify.test.ts`**
+- [x] **Step 3: Write the failing test `tests/classify.test.ts`**
 
 ```ts
 import { describe, expect, it } from "vitest";
@@ -1732,12 +1732,12 @@ describe("fromClaudeOutput", () => {
 });
 ```
 
-- [ ] **Step 4: Run it to verify it fails**
+- [x] **Step 4: Run it to verify it fails**
 
 Run: `npx vitest run tests/classify.test.ts`
 Expected: FAIL, cannot resolve `../lib/memory/classify`.
 
-- [ ] **Step 5: Write `lib/memory/classify.ts`**
+- [x] **Step 5: Write `lib/memory/classify.ts`**
 
 ```ts
 import { anthropic } from "@ai-sdk/anthropic";
@@ -1830,7 +1830,7 @@ export function createClaudeClassifier(model: LanguageModel = anthropic(MODELS.c
 }
 ```
 
-- [ ] **Step 6: Write `tests/helpers/fakeClassifier.ts`**
+- [x] **Step 6: Write `tests/helpers/fakeClassifier.ts`**
 
 ```ts
 import type { Candidate, Classification, Classifier } from "../../lib/memory/classify";
@@ -1860,7 +1860,7 @@ export const throwingClassifier: Classifier = {
 };
 ```
 
-- [ ] **Step 7: Run the test and typecheck**
+- [x] **Step 7: Run the test and typecheck**
 
 Run: `npx vitest run tests/classify.test.ts`
 Expected: PASS, 2 tests.
@@ -1878,7 +1878,7 @@ console.log(c);
 Run: `node --env-file=.env --import tsx scratch-classify.mts`
 Expected: `scope.choice` is `"conversation"` with `p` above 0.5. Delete the file afterwards.
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add lib/agent/models.ts lib/memory/questions.ts lib/memory/classify.ts tests/helpers/fakeClassifier.ts tests/classify.test.ts
