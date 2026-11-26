@@ -1893,7 +1893,7 @@ git commit -m "feat(memory): add classifier interface and Claude Haiku classifie
 - Create: `lib/memory/gate.ts`
 - Test: `tests/gate.test.ts`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 import { describe, expect, it } from "vitest";
@@ -1974,12 +1974,12 @@ describe("gate", () => {
 });
 ```
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `npx vitest run tests/gate.test.ts`
 Expected: FAIL, cannot resolve `../lib/memory/gate`.
 
-- [ ] **Step 3: Write `lib/memory/gate.ts`**
+- [x] **Step 3: Write `lib/memory/gate.ts`**
 
 ```ts
 import type { Classification } from "./classify";
@@ -2051,12 +2051,12 @@ export function gate(input: GateInput): GateDecision {
 }
 ```
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [x] **Step 4: Run the test to verify it passes**
 
 Run: `npx vitest run tests/gate.test.ts`
 Expected: PASS, 11 tests.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add lib/memory/gate.ts tests/gate.test.ts
