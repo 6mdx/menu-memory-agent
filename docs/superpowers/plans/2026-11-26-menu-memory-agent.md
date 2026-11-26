@@ -1007,7 +1007,7 @@ git commit -m "feat(menu): enforce hard constraints and report near misses in fi
 - Create: `lib/memory/rules.ts`
 - Test: `tests/rules.test.ts`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 import { describe, expect, it } from "vitest";
@@ -1083,12 +1083,12 @@ describe("effectiveFacts", () => {
 });
 ```
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `npx vitest run tests/rules.test.ts`
 Expected: FAIL, cannot resolve `../lib/memory/rules`.
 
-- [ ] **Step 3: Write `lib/memory/rules.ts`**
+- [x] **Step 3: Write `lib/memory/rules.ts`**
 
 ```ts
 import type { Fact, FactInput, FactType, NewFact, Strength } from "./types";
@@ -1144,12 +1144,12 @@ export function effectiveFacts(active: Fact[]): Fact[] {
 }
 ```
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [x] **Step 4: Run the test to verify it passes**
 
 Run: `npx vitest run tests/rules.test.ts`
 Expected: PASS, 10 tests.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add lib/memory/rules.ts tests/rules.test.ts
