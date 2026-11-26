@@ -285,7 +285,7 @@ git commit -m "chore: scaffold Next.js app with test tooling"
 - Create: `lib/menu/schema.ts`, `lib/menu/menu.json`, `lib/menu/index.ts`
 - Test: `tests/menu.test.ts`
 
-- [ ] **Step 1: Write `lib/menu/schema.ts`**
+- [x] **Step 1: Write `lib/menu/schema.ts`**
 
 ```ts
 import { z } from "zod";
@@ -327,7 +327,7 @@ export const Menu = z.array(MenuItem).superRefine((items, ctx) => {
 });
 ```
 
-- [ ] **Step 2: Write the failing test `tests/menu.test.ts`**
+- [x] **Step 2: Write the failing test `tests/menu.test.ts`**
 
 The allergen lexicon below is the single source of truth for which ingredient implies which allergen. The test fails if an item's `allergens` disagree with its ingredients.
 
@@ -406,12 +406,12 @@ describe("menu", () => {
 });
 ```
 
-- [ ] **Step 3: Run it to verify it fails**
+- [x] **Step 3: Run it to verify it fails**
 
 Run: `npx vitest run tests/menu.test.ts`
 Expected: FAIL, cannot resolve `../lib/menu`.
 
-- [ ] **Step 4: Write `lib/menu/menu.json`**
+- [x] **Step 4: Write `lib/menu/menu.json`**
 
 ```json
 [
@@ -458,7 +458,7 @@ Expected: FAIL, cannot resolve `../lib/menu`.
 ]
 ```
 
-- [ ] **Step 5: Write `lib/menu/index.ts`**
+- [x] **Step 5: Write `lib/menu/index.ts`**
 
 ```ts
 import { createHash } from "node:crypto";
@@ -476,12 +476,12 @@ export function getItem(id: string): MenuItem | undefined {
 }
 ```
 
-- [ ] **Step 6: Run the test to verify it passes**
+- [x] **Step 6: Run the test to verify it passes**
 
 Run: `npx vitest run tests/menu.test.ts`
 Expected: PASS, 5 tests.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add lib/menu tests/menu.test.ts
