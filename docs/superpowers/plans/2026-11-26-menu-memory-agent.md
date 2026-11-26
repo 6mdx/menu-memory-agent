@@ -1164,7 +1164,7 @@ git commit -m "feat(memory): add deterministic supersede rules and scope precede
 - Create: `lib/db/schema.ts`, `lib/db/types.ts`, `lib/db/client.ts`, `drizzle.config.ts`, `tests/helpers/testDb.ts`, `drizzle/` (generated)
 - Test: `tests/db.test.ts`
 
-- [ ] **Step 1: Write `lib/db/schema.ts`**
+- [x] **Step 1: Write `lib/db/schema.ts`**
 
 The Better Auth tables (`user`, `session`, `account`, `verification`, plus the username plugin's `username` and `display_username` columns) are written by hand here. Task 12 checks them against the Better Auth CLI.
 
@@ -1276,7 +1276,7 @@ export const chatEvents = pgTable("chat_events", {
 }, (t) => [index("chat_events_user_time_idx").on(t.userId, t.createdAt)]);
 ```
 
-- [ ] **Step 2: Write `lib/db/types.ts` and `lib/db/client.ts`**
+- [x] **Step 2: Write `lib/db/types.ts` and `lib/db/client.ts`**
 
 `lib/db/types.ts`:
 ```ts
@@ -1306,7 +1306,7 @@ export function getDb(): DB {
 }
 ```
 
-- [ ] **Step 3: Write `drizzle.config.ts` and generate the migration**
+- [x] **Step 3: Write `drizzle.config.ts` and generate the migration**
 
 ```ts
 import { defineConfig } from "drizzle-kit";
@@ -1322,7 +1322,7 @@ export default defineConfig({
 Run: `npx drizzle-kit generate --name init`
 Expected: `drizzle/0000_init.sql` and `drizzle/meta/` are created. Open the SQL and check it creates all 9 tables and 5 enums.
 
-- [ ] **Step 4: Write `tests/helpers/testDb.ts`**
+- [x] **Step 4: Write `tests/helpers/testDb.ts`**
 
 ```ts
 import { randomUUID } from "node:crypto";
@@ -1347,7 +1347,7 @@ export async function createUser(db: DB, label = "user"): Promise<string> {
 }
 ```
 
-- [ ] **Step 5: Write the test `tests/db.test.ts`**
+- [x] **Step 5: Write the test `tests/db.test.ts`**
 
 ```ts
 import { describe, expect, it } from "vitest";
@@ -1367,12 +1367,12 @@ describe("migrations", () => {
 });
 ```
 
-- [ ] **Step 6: Run the test**
+- [x] **Step 6: Run the test**
 
 Run: `npx vitest run tests/db.test.ts`
 Expected: PASS. If the `rows` shape differs in PGlite, print `rows` once and adjust the cast; the assertion stays the same.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add lib/db drizzle.config.ts drizzle tests/helpers/testDb.ts tests/db.test.ts
