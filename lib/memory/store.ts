@@ -103,6 +103,9 @@ export function createStore(db: DB) {
 
     async createRemovalRequest(userId: string, conversationId: string, factId: string, turn: number): Promise<void> {
       if (!(await ownsConversation(userId, conversationId))) throw new ConversationAccessError(conversationId);
+      const owned = await db.select({ id: memoryFacts.id }).from(memoryFacts)
+        .where(and(eq(memoryFacts.id, factId), eq(memoryFacts.userId, userId)));
+      if (owned.length === 0) throw new FactNotFoundError(factId);
       await db.insert(allergyRemovalRequests).values({ userId, conversationId, factId, requestedAtTurn: turn });
     },
 

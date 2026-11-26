@@ -42,12 +42,16 @@ describe("store basics", () => {
     const next = await store.supersedeFact(alice, old.id, newFact({ type: "diet", value: { diet: "none" } }));
     expect(next.supersedesId).toBe(old.id);
     expect((await store.getFact(alice, old.id))?.status).toBe("superseded");
+    expect((await store.activeFacts(alice, aliceConv)).map((x) => x.id)).not.toContain(old.id);
+    expect((await store.listAllActive(alice)).map((x) => x.id)).not.toContain(old.id);
   });
 
   it("forgets a fact", async () => {
     const f = await store.insertFact(alice, newFact({ type: "like", value: { target: "lamb" }, strength: "soft" }));
     expect(await store.forgetFact(alice, f.id)).toBe(true);
     expect((await store.getFact(alice, f.id))?.status).toBe("forgotten");
+    expect((await store.activeFacts(alice, aliceConv)).map((x) => x.id)).not.toContain(f.id);
+    expect((await store.listAllActive(alice)).map((x) => x.id)).not.toContain(f.id);
   });
 
   it("stores and reads the naive profile", async () => {
@@ -61,8 +65,8 @@ describe("store basics", () => {
 describe("isolation: user B cannot touch user A's memory", () => {
   it("cannot read A's facts, even with A's conversation id", async () => {
     const a = await store.insertFact(alice, newFact({ type: "allergy", value: { allergen: "peanut" } }));
-    expect((await store.activeFacts(bob, aliceConv)).map((f) => f.id)).not.toContain(a.id);
-    expect(await store.listAllActive(bob)).not.toContainEqual(expect.objectContaining({ id: a.id }));
+    expect(await store.activeFacts(bob, aliceConv)).toEqual([]);
+    expect(await store.listAllActive(bob)).toEqual([]);
     expect(await store.getFact(bob, a.id)).toBeNull();
   });
 
@@ -92,5 +96,16 @@ describe("isolation: user B cannot touch user A's memory", () => {
     const a = await store.insertFact(alice, newFact({ type: "allergy", value: { allergen: "soy" } }));
     await store.createRemovalRequest(alice, aliceConv, a.id, 1);
     expect(await store.findRemovalRequest(bob, aliceConv, a.id)).toBeNull();
+  });
+
+  it("cannot file a removal request in A's conversation", async () => {
+    const a = await store.insertFact(alice, newFact({ type: "allergy", value: { allergen: "fish" } }));
+    await expect(store.createRemovalRequest(bob, aliceConv, a.id, 1)).rejects.toBeInstanceOf(ConversationAccessError);
+  });
+
+  it("cannot file a removal request against A's fact", async () => {
+    const a = await store.insertFact(alice, newFact({ type: "allergy", value: { allergen: "mustard" } }));
+    await expect(store.createRemovalRequest(bob, bobConv, a.id, 1)).rejects.toBeInstanceOf(FactNotFoundError);
+    expect(await store.findRemovalRequest(bob, bobConv, a.id)).toBeNull();
   });
 });
