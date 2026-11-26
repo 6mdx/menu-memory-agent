@@ -700,7 +700,7 @@ git commit -m "feat(memory): add typed fact model and tool input normalization"
 - Create: `lib/menu/filter.ts`, `tests/helpers/facts.ts`
 - Test: `tests/filter.test.ts`
 
-- [ ] **Step 1: Write the test helper `tests/helpers/facts.ts`**
+- [x] **Step 1: Write the test helper `tests/helpers/facts.ts`**
 
 ```ts
 import type { Fact, FactInput, FactMeta } from "../../lib/memory/types";
@@ -728,7 +728,7 @@ export function fact(input: FactInput, meta: Partial<FactMeta> = {}): Fact {
 }
 ```
 
-- [ ] **Step 2: Write the failing test `tests/filter.test.ts`**
+- [x] **Step 2: Write the failing test `tests/filter.test.ts`**
 
 ```ts
 import { describe, expect, it } from "vitest";
@@ -820,12 +820,12 @@ describe("filterMenu near misses", () => {
 });
 ```
 
-- [ ] **Step 3: Run it to verify it fails**
+- [x] **Step 3: Run it to verify it fails**
 
 Run: `npx vitest run tests/filter.test.ts`
 Expected: FAIL, cannot resolve `../lib/menu/filter`.
 
-- [ ] **Step 4: Write `lib/menu/filter.ts`**
+- [x] **Step 4: Write `lib/menu/filter.ts`**
 
 ```ts
 import { z } from "zod";
@@ -987,12 +987,12 @@ export function filterMenu(menu: MenuItem[], facts: Fact[], filters: SearchFilte
 }
 ```
 
-- [ ] **Step 5: Run the test to verify it passes**
+- [x] **Step 5: Run the test to verify it passes**
 
 Run: `npx vitest run tests/filter.test.ts`
 Expected: PASS, 10 tests.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add lib/menu/filter.ts tests/helpers/facts.ts tests/filter.test.ts
