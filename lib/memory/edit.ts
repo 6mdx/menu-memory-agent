@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { Diet } from "../menu/schema";
-import { fixedStrength } from "./rules";
+import { factKey, fixedStrength } from "./rules";
 import { FactNotFoundError, type Store } from "./store";
-import { type Fact, toFactInput } from "./types";
+import { describeFact, type Fact, toFactInput } from "./types";
 
 export const FactPatch = z.object({
   allergen: z.string().optional(),
@@ -14,7 +14,7 @@ export const FactPatch = z.object({
 });
 export type FactPatch = z.infer<typeof FactPatch>;
 
-export type EditResult = { ok: true; fact: Fact } | { ok: false; status: 400 | 404; error: string };
+export type EditResult = { ok: true; fact: Fact } | { ok: false; status: 400 | 404 | 409; error: string };
 
 /** Panel edits count as the user's confirmation, including for allergies. */
 export async function editFact(store: Store, userId: string, factId: string, patch: FactPatch): Promise<EditResult> {
@@ -23,6 +23,12 @@ export async function editFact(store: Store, userId: string, factId: string, pat
   const { strength, ...fields } = patch;
   const parsed = toFactInput({ type: old.type, ...fields });
   if (!parsed.ok) return { ok: false, status: 400, error: parsed.error };
+  const key = factKey(parsed.fact);
+  const clash = (await store.listAllActive(userId)).find((f) =>
+    f.id !== old.id && f.scope === old.scope && f.conversationId === old.conversationId && factKey(f) === key);
+  if (clash) {
+    return { ok: false, status: 409, error: `You already have "${describeFact(clash)}". Delete it first or edit that one.` };
+  }
   try {
     const fact = await store.supersedeFact(userId, old.id, {
       ...parsed.fact,

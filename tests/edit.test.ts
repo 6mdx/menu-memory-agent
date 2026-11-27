@@ -47,4 +47,28 @@ describe("editFact", () => {
     expect(await editFact(store, bob, old.id, { maxSar: 1 })).toMatchObject({ ok: false, status: 404 });
     expect((await store.getFact(alice, old.id))?.status).toBe("active");
   });
+  const pref = (type: "like" | "dislike", target: string, scope: "permanent" | "conversation" = "permanent", conversationId: string | null = null): NewFact => ({
+    type, value: { target }, strength: "soft", scope, conversationId, sourceQuote: "q", confidence: 0.9, decidedBy: "jev",
+  });
+
+  it("rejects an edit that collides with another active fact (409)", async () => {
+    const dislike = await store.insertFact(alice, pref("dislike", "olives"));
+    await store.insertFact(alice, pref("like", "cilantro"));
+    const r = await editFact(store, alice, dislike.id, { target: "cilantro" });
+    expect(r).toMatchObject({ ok: false, status: 409 });
+    expect((await store.getFact(alice, dislike.id))?.status).toBe("active");
+  });
+
+  it("allows the same key across different scopes", async () => {
+    const convId = await store.createConversation(alice);
+    const dislike = await store.insertFact(alice, pref("dislike", "olives"));
+    await store.insertFact(alice, pref("like", "cilantro", "conversation", convId));
+    const r = await editFact(store, alice, dislike.id, { target: "cilantro" });
+    expect(r.ok).toBe(true);
+  });
+
+  it("allows editing a fact to its own current value", async () => {
+    const dislike = await store.insertFact(alice, pref("dislike", "olives"));
+    expect((await editFact(store, alice, dislike.id, { target: "olives" })).ok).toBe(true);
+  });
 });
