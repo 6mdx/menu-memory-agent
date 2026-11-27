@@ -3,12 +3,12 @@ import { z } from "zod";
 import { Diet } from "../../lib/menu/schema";
 import { FACT_TYPES } from "../../lib/memory/types";
 
-/*
- * Gold labelling rule: `strength` is "hard" only with explicit absolute language
- * (never, can't, must, strictly, "no X"); everything else is "soft".
- * Ambiguous items (ambiguous: true) keep their gold label; the ideal behaviour on them is a clarifying question.
+/**
+ * Gold labelling rule: strength is hard only with explicit absolute language (never, can't, must, strictly, "no X")
+ * or an explicit refusal or limit (a stated price cap such as "under 40", "max 30", "nothing over 45"; "I don't eat X";
+ * "I don't want X"; "avoiding X from now on"). Everything else is soft. Ambiguous rows were written before any tuning
+ * and keep their gold label; the ideal behaviour on them is a clarifying question.
  */
-
 export const Utterance = z.object({
   id: z.string(),
   split: z.enum(["dev", "test"]),
