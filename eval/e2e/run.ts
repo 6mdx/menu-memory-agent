@@ -41,12 +41,13 @@ async function playTurn(ctx: PlayCtx, text: string, scripted: ScriptedTurn | nul
     variant: ctx.variant, messages: ctx.history, deps: ctx.deps,
   });
   const steps = await result.steps;
+  // result.text and result.response are final-step only; join step texts so pre-tool text is kept.
   const reply = steps.map((st) => st.text).filter((x) => x.trim()).join("\n\n");
   const toolResults = steps.flatMap((st) => st.toolResults) as unknown as Array<{ toolName: string; output: unknown }>;
-  const usage = await result.totalUsage;
-  const response = await result.response;
+  const usage = await result.usage;
+  const responseMessages = await result.responseMessages;
   const latencyMs = performance.now() - t0;
-  ctx.history.push(...response.messages);
+  ctx.history.push(...responseMessages);
 
   const recommendedIds = toolResults
     .filter((r) => r.toolName === "recommend_items")
