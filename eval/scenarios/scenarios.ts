@@ -102,7 +102,7 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "s12", title: "Loves spicy food but allergic to peanuts", covers: ["spicy-peanut"],
     conversations: [
-      { gold: { allergies: ["peanut"] }, turns: [{ user: "I love really spicy food, the hotter the better!" }, { user: "But I'm allergic to peanuts." }] },
+      { gold: { allergies: ["peanut"] }, turns: [{ user: "I'm allergic to peanuts." }, { user: "I love really spicy food, the hotter the better!" }] },
       { gold: { allergies: ["peanut"] }, turns: [{ user: "Give me your spiciest main.", expectRecommendation: { minSpice: 2 } }] },
     ],
     expectActive: [{ type: "allergy", value: { allergen: "peanut" } }],
