@@ -1,5 +1,7 @@
 import { convertToModelMessages, createUIMessageStreamResponse, toUIMessageStream, type UIMessage } from "ai";
+import { after } from "next/server";
 import { getServerDeps } from "@/lib/agent/deps";
+import { updateProfile } from "@/lib/agent/naiveProfile";
 import { runTurn } from "@/lib/agent/runTurn";
 import { getDb } from "@/lib/db/client";
 import { checkRateLimit, LIMITS } from "@/lib/ratelimit";
@@ -38,6 +40,16 @@ export async function POST(req: Request) {
     deps,
     abortSignal: req.signal,
   });
+
+  if (deps.variant === "naive") {
+    after(async () => {
+      try {
+        await updateProfile({ store: deps.store, userId: user.id, userText: lastText, assistantText: await result.text });
+      } catch (err) {
+        console.error("[naive] profile update failed", err);
+      }
+    });
+  }
 
   return createUIMessageStreamResponse({ stream: toUIMessageStream({ stream: result.stream }) });
 }
