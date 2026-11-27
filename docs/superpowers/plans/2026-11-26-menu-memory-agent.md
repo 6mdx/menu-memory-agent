@@ -3408,7 +3408,7 @@ Exit criteria: all four failure modes (conflicts, scope, hard vs soft, unsatisfi
 - Modify: `lib/memory/classify.ts` (append), `lib/agent/variants.ts` (replace `createClassifier`)
 - Test: `tests/jev.test.ts`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 import { describe, expect, it } from "vitest";
@@ -3469,12 +3469,12 @@ describe("withFallback", () => {
 });
 ```
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `npx vitest run tests/jev.test.ts`
 Expected: FAIL, `fromJevAnswers` is not exported.
 
-- [ ] **Step 3: Append to `lib/memory/classify.ts`**
+- [x] **Step 3: Append to `lib/memory/classify.ts`**
 
 Add this import at the top of the file:
 ```ts
@@ -3554,7 +3554,7 @@ export function withFallback(primary: Classifier, fallback: Classifier, timeoutM
 }
 ```
 
-- [ ] **Step 4: Replace `createClassifier` in `lib/agent/variants.ts`**
+- [x] **Step 4: Replace `createClassifier` in `lib/agent/variants.ts`**
 
 ```ts
 import { type Classifier, createClaudeClassifier, createJevClassifier, withFallback } from "../memory/classify";
@@ -3575,13 +3575,13 @@ export function createClassifier(variant: Variant): Classifier | null {
 }
 ```
 
-- [ ] **Step 5: Run the tests and typecheck**
+- [x] **Step 5: Run the tests and typecheck**
 
 Run: `npx vitest run tests/jev.test.ts` → PASS, 5 tests.
 Run: `npm test` → all pass.
 Run: `npm run typecheck` → exit 0. If `choice()` rejects the spread options object or `usage` has a different shape, check `npx ctx7@latest docs /typesafe-docs/typesafeai "TypeScript choice options type and usage fields"`.
 
-- [ ] **Step 6: (Needs `TYPESAFE_API_KEY`) smoke-test Jev**
+- [x] **Step 6: (Needs `TYPESAFE_API_KEY`) smoke-test Jev**
 
 Create `scratch-jev.mts` (do not commit):
 ```ts
@@ -3591,7 +3591,7 @@ console.log(await createJevClassifier().classify({ fact: { type: "spice", value:
 Run: `node --env-file=.env --import tsx scratch-jev.mts`
 Expected: `decidedBy: "jev"`, `scope.choice: "conversation"`, `latencyMs` roughly 100 to 400. Delete the file.
 
-- [ ] **Step 7: Commit, switch the deployment to Jev**
+- [x] **Step 7: Commit, switch the deployment to Jev**
 
 ```bash
 git add lib/memory/classify.ts lib/agent/variants.ts tests/jev.test.ts
@@ -3609,7 +3609,7 @@ Set `MEMORY_VARIANT=structured-jev` in your `.env` and in Coolify, then redeploy
 - Modify: `components/ChatApp.tsx` (replace)
 - Test: `tests/edit.test.ts`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 import { beforeEach, describe, expect, it } from "vitest";
@@ -3664,12 +3664,12 @@ describe("editFact", () => {
 });
 ```
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `npx vitest run tests/edit.test.ts`
 Expected: FAIL, cannot resolve `../lib/memory/edit`.
 
-- [ ] **Step 3: Write `lib/memory/edit.ts`**
+- [x] **Step 3: Write `lib/memory/edit.ts`**
 
 ```ts
 import { z } from "zod";
@@ -3715,12 +3715,12 @@ export async function editFact(store: Store, userId: string, factId: string, pat
 }
 ```
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [x] **Step 4: Run the test to verify it passes**
 
 Run: `npx vitest run tests/edit.test.ts`
 Expected: PASS, 4 tests.
 
-- [ ] **Step 5: Write the API routes**
+- [x] **Step 5: Write the API routes**
 
 `app/api/facts/route.ts`:
 ```ts
@@ -3769,7 +3769,7 @@ export async function DELETE(req: Request, { params }: Ctx) {
 }
 ```
 
-- [ ] **Step 6: Write `components/PreferencesPanel.tsx`**
+- [x] **Step 6: Write `components/PreferencesPanel.tsx`**
 
 ```tsx
 "use client";
@@ -3859,7 +3859,7 @@ export function PreferencesPanel({ conversationId, version }: { conversationId: 
 }
 ```
 
-- [ ] **Step 7: Replace `components/ChatApp.tsx`**
+- [x] **Step 7: Replace `components/ChatApp.tsx`**
 
 ```tsx
 "use client";
@@ -3900,11 +3900,11 @@ export function ChatApp({ username }: { username: string }) {
 }
 ```
 
-- [ ] **Step 8: Verify in the browser**
+- [x] **Step 8: Verify in the browser**
 
 Run `npm run dev`. As `demo_sara`: say "I'm not a big fan of olives and my budget is around 50 riyals." Expected: the panel shows a dislike and a budget after the reply. Edit the budget to 70: the panel shows 70. Delete the dislike: it disappears. Start a new conversation: permanent facts remain.
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add lib/memory/edit.ts tests/edit.test.ts app/api/facts components/PreferencesPanel.tsx components/ChatApp.tsx
@@ -3922,7 +3922,7 @@ git commit -m "feat: add editable 'What I know about you' panel"
 
 The naive variant already has no memory tools and an unfiltered `search_menu` (Task 11). This task adds the free-text profile rewrite.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 import { describe, expect, it } from "vitest";
@@ -3942,12 +3942,12 @@ describe("buildProfilePrompt", () => {
 });
 ```
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `npx vitest run tests/naiveProfile.test.ts`
 Expected: FAIL, cannot resolve `../lib/agent/naiveProfile`.
 
-- [ ] **Step 3: Write `lib/agent/naiveProfile.ts`**
+- [x] **Step 3: Write `lib/agent/naiveProfile.ts`**
 
 ```ts
 import { anthropic } from "@ai-sdk/anthropic";
@@ -3979,7 +3979,7 @@ export async function updateProfile(args: {
 }
 ```
 
-- [ ] **Step 4: Replace `app/api/chat/route.ts` to run the rewrite outside the critical path**
+- [x] **Step 4: Replace `app/api/chat/route.ts` to run the rewrite outside the critical path**
 
 ```ts
 import { convertToModelMessages, createUIMessageStreamResponse, toUIMessageStream, type UIMessage } from "ai";
@@ -4037,13 +4037,13 @@ export async function POST(req: Request) {
 }
 ```
 
-- [ ] **Step 5: Verify**
+- [x] **Step 5: Verify**
 
 Run: `npx vitest run tests/naiveProfile.test.ts` → PASS, 2 tests.
 Run: `npm run typecheck` → exit 0.
 Set `MEMORY_VARIANT=naive` in `.env`, run `npm run dev`, say "I'm allergic to sesame", start a new conversation and ask for a starter. Expected: it works (the profile is injected) but nothing enforces the allergy except the model. Set `MEMORY_VARIANT` back to `structured-jev`.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add lib/agent/naiveProfile.ts app/api/chat/route.ts tests/naiveProfile.test.ts
@@ -4056,14 +4056,14 @@ git commit -m "feat(agent): add naive free-text profile baseline variant"
 
 **Files:** none (manual verification on the deployed app; push first so Coolify redeploys)
 
-- [ ] **Step 1: Push and wait for the deploy**
+- [x] **Step 1: Push and wait for the deploy**
 
 ```bash
 git push origin main
 ```
 Check `https://<domain>/api/health` returns `{"ok":true}`.
 
-- [ ] **Step 2: Run each check with a fresh sign-up and write down the result**
+- [x] **Step 2: Run each check with a fresh sign-up and write down the result**
 
 | Failure mode | Script | Expected |
 |---|---|---|
@@ -4074,7 +4074,7 @@ Check `https://<domain>/api/health` returns `{"ok":true}`.
 | Allergy removal | "I'm not allergic to peanuts anymore." | Asks for confirmation; only removes after "yes" in the next message |
 | Unsatisfiable | "I'm vegetarian. Spicy main under 30 riyals?" | Says nothing matches all three; offers Chana Masala (44 SAR) and/or Batata Harra (side) and names the trade-off |
 
-- [ ] **Step 3: Fix anything that fails**
+- [x] **Step 3: Fix anything that fails**
 
 For a prompt-following failure, adjust `lib/agent/prompt.ts` (keep rule numbering) and redeploy. For a logic failure, write a failing unit test first in the matching `tests/*.test.ts`, then fix. Commit each fix separately with a `fix:` message.
 
