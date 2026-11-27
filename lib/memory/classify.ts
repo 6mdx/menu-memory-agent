@@ -1,3 +1,4 @@
+import { choice, noul, TypeSafeClient } from "@typesafe-ai/sdk";
 import { anthropic } from "@ai-sdk/anthropic";
 import { generateText, type LanguageModel, Output } from "ai";
 import { z } from "zod";
@@ -83,6 +84,76 @@ export function createClaudeClassifier(model: LanguageModel = anthropic(MODELS.c
         inputTokens: usage.inputTokens ?? 0,
         outputTokens: usage.outputTokens ?? 0,
       });
+    },
+  };
+}
+
+export interface JevAnswers {
+  is_preference: { noul: number };
+  scope: { choice: Scope; probabilities: Record<Scope, number> };
+  strength?: { choice: Strength; probabilities: Record<Strength, number> };
+}
+
+/** Gating uses the chosen option's probability (per the Jev docs), and the Noul value directly. */
+export function fromJevAnswers(a: JevAnswers, latencyMs: number, inputTokens: number | null): Classification {
+  return {
+    isPreference: a.is_preference.noul,
+    scope: { choice: a.scope.choice, p: a.scope.probabilities[a.scope.choice] },
+    strength: a.strength ? { choice: a.strength.choice, p: a.strength.probabilities[a.strength.choice] } : null,
+    decidedBy: "jev",
+    model: MODELS.jev,
+    latencyMs,
+    ...(inputTokens === null ? {} : { usage: { inputTokens, outputTokens: 0 } }),
+  };
+}
+
+export function createJevClassifier(
+  client = new TypeSafeClient({ defaultModel: MODELS.jev, retry: { maxRetries: 0 } }),
+): Classifier {
+  return {
+    name: "jev",
+    async classify(c, opts) {
+      const t0 = performance.now();
+      const state = buildState(c);
+      const base = {
+        is_preference: noul(QUESTIONS.isPreference),
+        scope: choice(QUESTIONS.scope.text, { ...QUESTIONS.scope.options }),
+      };
+      if (needsStrengthQuestion(c.fact.type)) {
+        const { answers, usage } = await client.systemOne(
+          { state, questions: { ...base, strength: choice(QUESTIONS.strength.text, { ...QUESTIONS.strength.options }) } },
+          { signal: opts?.signal },
+        );
+        return fromJevAnswers(answers as JevAnswers, performance.now() - t0, usage?.input_tokens ?? null);
+      }
+      const { answers, usage } = await client.systemOne({ state, questions: base }, { signal: opts?.signal });
+      return fromJevAnswers(answers as JevAnswers, performance.now() - t0, usage?.input_tokens ?? null);
+    },
+  };
+}
+
+/** Primary (Jev) with a hard timeout; on error or timeout the fallback runs and decidedBy becomes "fallback". */
+export function withFallback(primary: Classifier, fallback: Classifier, timeoutMs: number): Classifier {
+  return {
+    name: `${primary.name}>${fallback.name}`,
+    async classify(c) {
+      const controller = new AbortController();
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const timeout = new Promise<never>((_, reject) => {
+        timer = setTimeout(() => {
+          controller.abort();
+          reject(new Error(`${primary.name} timed out after ${timeoutMs} ms`));
+        }, timeoutMs);
+      });
+      try {
+        return await Promise.race([primary.classify(c, { signal: controller.signal }), timeout]);
+      } catch (err) {
+        console.warn(`[classifier] ${primary.name} failed, using ${fallback.name}:`, err instanceof Error ? err.message : err);
+        const r = await fallback.classify(c);
+        return { ...r, decidedBy: "fallback" };
+      } finally {
+        clearTimeout(timer);
+      }
     },
   };
 }

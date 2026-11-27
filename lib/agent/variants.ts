@@ -1,4 +1,4 @@
-import { type Classifier, createClaudeClassifier } from "../memory/classify";
+import { type Classifier, createClaudeClassifier, createJevClassifier, withFallback } from "../memory/classify";
 
 export const VARIANTS = ["naive", "structured-claude", "structured-jev"] as const;
 export type Variant = (typeof VARIANTS)[number];
@@ -10,6 +10,7 @@ export function parseVariant(raw: string): Variant {
 
 export function createClassifier(variant: Variant): Classifier | null {
   if (variant === "naive") return null;
-  // Task 16 replaces the structured-jev branch with Jev + fallback.
-  return createClaudeClassifier();
+  const claude = createClaudeClassifier();
+  if (variant === "structured-claude") return claude;
+  return withFallback(createJevClassifier(), claude, Number(process.env.CLASSIFIER_TIMEOUT_MS ?? 1500));
 }
