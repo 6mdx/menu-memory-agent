@@ -36,7 +36,9 @@ export function PreferencesPanel({ conversationId, version }: { conversationId: 
 
   async function save(f: PanelFact) {
     const field = FIELD[f.type];
-    const value = field === "maxSar" || field === "maxLevel" ? Number(draft) : draft;
+    const numeric = field === "maxSar" || field === "maxLevel";
+    const value = numeric ? Number(draft) : draft;
+    if (numeric && (draft.trim() === "" || !Number.isFinite(value))) { setError("Enter a number"); return; }
     const res = await fetch(`/api/facts/${f.id}`, {
       method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ [field]: value }),
     });
