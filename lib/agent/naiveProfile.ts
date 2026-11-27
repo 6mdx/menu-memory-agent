@@ -22,6 +22,6 @@ export async function updateProfile(args: {
     prompt: buildProfilePrompt(old, args.userText, args.assistantText),
     maxOutputTokens: 1024,
   });
-  await args.store.setProfile(args.userId, text.trim());
+  if (text.trim()) await args.store.setProfile(args.userId, text.trim());
   return { inputTokens: usage.inputTokens ?? 0, outputTokens: usage.outputTokens ?? 0 };
 }
