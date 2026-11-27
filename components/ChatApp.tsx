@@ -3,10 +3,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { Chat } from "./Chat";
+import { PreferencesPanel } from "./PreferencesPanel";
 
 export function ChatApp({ username }: { username: string }) {
   const [conversationId, setConversationId] = useState<string | null>(null);
-  const [, setFactsVersion] = useState(0);
+  const [factsVersion, setFactsVersion] = useState(0);
 
   const newConversation = useCallback(async () => {
     const res = await fetch("/api/conversations", { method: "POST" });
@@ -29,6 +30,7 @@ export function ChatApp({ username }: { username: string }) {
       {conversationId
         ? <Chat key={conversationId} conversationId={conversationId} onTurnFinished={() => setFactsVersion((v) => v + 1)} />
         : <p className="memory-note">Starting…</p>}
+      {conversationId && <PreferencesPanel conversationId={conversationId} version={factsVersion} />}
     </div>
   );
 }
