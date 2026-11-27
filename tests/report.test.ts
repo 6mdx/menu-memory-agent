@@ -1,0 +1,18 @@
+import { describe, expect, it } from "vitest";
+import { aggregate, formatStat } from "../eval/report";
+
+describe("report", () => {
+  it("aggregates mean and range, ignoring NaN", () => {
+    const a = aggregate([{ x: 0.1 }, { x: 0.3 }, { x: Number.NaN }], ["x"]);
+    expect(a.x.mean).toBeCloseTo(0.2);
+    expect(a.x).toMatchObject({ min: 0.1, max: 0.3, n: 2 });
+  });
+
+  it("formats rates, milliseconds and dollars", () => {
+    expect(formatStat({ mean: 0.123, min: 0.1, max: 0.15, n: 3 }, "rate")).toBe("12.3% (10.0–15.0)");
+    expect(formatStat({ mean: 0.5, min: 0.5, max: 0.5, n: 1 }, "rate")).toBe("50.0%");
+    expect(formatStat({ mean: 1234.4, min: 1000, max: 1500, n: 3 }, "ms")).toBe("1234 ms (1000–1500)");
+    expect(formatStat({ mean: 0.01234, min: 0.01, max: 0.015, n: 3 }, "usd")).toBe("$0.0123 (0.0100–0.0150)");
+    expect(formatStat({ mean: Number.NaN, min: Number.NaN, max: Number.NaN, n: 0 }, "rate")).toBe("n/a");
+  });
+});
