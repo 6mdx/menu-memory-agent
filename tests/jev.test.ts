@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { type Classifier, fromJevAnswers, withFallback } from "../lib/memory/classify";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { type Classifier, createJevClassifier, fromJevAnswers, withFallback } from "../lib/memory/classify";
 import { fakeClassifier } from "./helpers/fakeClassifier";
 
 const candidate = { fact: { type: "dislike" as const, value: { target: "olives" } }, sourceQuote: "no olives" };
@@ -52,5 +52,19 @@ describe("withFallback", () => {
     expect(r.decidedBy).toBe("fallback");
     expect(aborted).toBe(true);
     expect(Date.now() - t0).toBeLessThan(1000);
+  });
+});
+
+describe("createJevClassifier without an API key", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("does not throw at creation and falls back to the Claude classifier", async () => {
+    vi.stubEnv("TYPESAFE_API_KEY", "");
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    let jev: Classifier | undefined;
+    expect(() => { jev = createJevClassifier(); }).not.toThrow();
+    const r = await withFallback(jev!, fakeClassifier(), 500).classify(candidate);
+    expect(r.decidedBy).toBe("fallback");
+    vi.restoreAllMocks();
   });
 });

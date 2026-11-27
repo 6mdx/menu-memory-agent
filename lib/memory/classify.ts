@@ -107,13 +107,14 @@ export function fromJevAnswers(a: JevAnswers, latencyMs: number, inputTokens: nu
   };
 }
 
-export function createJevClassifier(
-  client = new TypeSafeClient({ defaultModel: MODELS.jev, retry: { maxRetries: 0 } }),
-): Classifier {
+/** The client is built on first use so a missing API key rejects inside classify (and falls back) instead of at startup. */
+export function createJevClassifier(injected?: TypeSafeClient): Classifier {
+  let memo: TypeSafeClient | undefined = injected;
   return {
     name: "jev",
     async classify(c, opts) {
       const t0 = performance.now();
+      const client = (memo ??= new TypeSafeClient({ defaultModel: MODELS.jev, retry: { maxRetries: 0 } }));
       const state = buildState(c);
       const base = {
         is_preference: noul(QUESTIONS.isPreference),
