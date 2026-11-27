@@ -15,6 +15,7 @@ import { costUsd } from "../pricing";
 import { SCENARIOS } from "../scenarios/scenarios";
 import type { Scenario, ScriptedTurn } from "../scenarios/types";
 import { matchMenuName } from "./fuzzy";
+import { stripReasoning } from "./history";
 import { CLARIFY_RUBRIC, extractDishNames, judgeYesNo } from "./judge";
 import { type ConversationRecord, factMatches, type ScenarioRun, summarize, type TurnRecord } from "./score";
 
@@ -47,7 +48,7 @@ async function playTurn(ctx: PlayCtx, text: string, scripted: ScriptedTurn | nul
   const usage = await result.usage;
   const responseMessages = await result.responseMessages;
   const latencyMs = performance.now() - t0;
-  ctx.history.push(...responseMessages);
+  ctx.history.push(...stripReasoning(responseMessages));
 
   const recommendedIds = toolResults
     .filter((r) => r.toolName === "recommend_items")
