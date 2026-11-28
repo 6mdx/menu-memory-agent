@@ -176,7 +176,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Modify: `lib/ratelimit.ts`
 - Test: `tests/title.test.ts`
 
-- [ ] **Step 1: Write the failing test.** Create `tests/title.test.ts`:
+- [x] **Step 1: Write the failing test.** Create `tests/title.test.ts`:
 
 ```ts
 import { describe, expect, it } from "vitest";
@@ -216,12 +216,12 @@ describe("isUuid", () => {
 });
 ```
 
-- [ ] **Step 2: Run it and check that it fails**
+- [x] **Step 2: Run it and check that it fails**
 
 Run: `npx vitest run tests/title.test.ts`
 Expected: FAIL, because the modules can't be resolved.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 `lib/chat/limits.ts`:
 
@@ -264,12 +264,12 @@ export function textOf(parts: unknown[]): string {
 
 In `lib/ratelimit.ts`, add `import { MAX_MESSAGE_CHARS } from "./chat/limits";` and change `maxMessageChars: 1000,` to `maxMessageChars: MAX_MESSAGE_CHARS,`.
 
-- [ ] **Step 4: Run it and check that it passes**
+- [x] **Step 4: Run it and check that it passes**
 
 Run: `npx vitest run tests/title.test.ts tests/ratelimit.test.ts`
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add lib/chat tests/title.test.ts lib/ratelimit.ts

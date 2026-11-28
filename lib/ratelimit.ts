@@ -1,11 +1,12 @@
 import { and, count, eq, gte, sql } from "drizzle-orm";
 import { chatEvents, conversations } from "./db/schema";
 import type { DB } from "./db/types";
+import { MAX_MESSAGE_CHARS } from "./chat/limits";
 
 export const LIMITS = {
   messagesPerWindow: 30,
   windowMinutes: 10,
-  maxMessageChars: 1000,
+  maxMessageChars: MAX_MESSAGE_CHARS,
   maxTurnsPerConversation: 40,
 };
 
