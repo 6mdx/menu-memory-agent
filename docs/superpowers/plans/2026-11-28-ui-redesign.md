@@ -1099,7 +1099,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Create: `lib/chat/parts.ts`, `lib/chat/groupByDay.ts`
 - Test: `tests/parts.test.ts`, `tests/groupByDay.test.ts`
 
-- [ ] **Step 1: Write the failing tests.** Create `tests/parts.test.ts`:
+- [x] **Step 1: Write the failing tests.** Create `tests/parts.test.ts`:
 
 ```ts
 import type { UIMessage } from "ai";
@@ -1177,12 +1177,12 @@ describe("groupByDay", () => {
 });
 ```
 
-- [ ] **Step 2: Run them and check that they fail**
+- [x] **Step 2: Run them and check that they fail**
 
 Run: `npx vitest run tests/parts.test.ts tests/groupByDay.test.ts`
 Expected: FAIL, because the modules aren't found.
 
-- [ ] **Step 3: Implement.** Create `lib/chat/parts.ts`:
+- [x] **Step 3: Implement.** Create `lib/chat/parts.ts`:
 
 ```ts
 import type { UIMessage } from "ai";
@@ -1267,12 +1267,12 @@ export function groupByDay<T extends { updatedAt: string | Date }>(items: T[], n
 }
 ```
 
-- [ ] **Step 4: Run them and check that they pass**
+- [x] **Step 4: Run them and check that they pass**
 
 Run: `npx vitest run tests/parts.test.ts tests/groupByDay.test.ts`
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add lib/chat/parts.ts lib/chat/groupByDay.ts tests/parts.test.ts tests/groupByDay.test.ts
