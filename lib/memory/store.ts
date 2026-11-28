@@ -1,6 +1,7 @@
-import { and, desc, eq, or } from "drizzle-orm";
+import { and, desc, eq, gt, isNotNull, or, sql } from "drizzle-orm";
+import { makeTitle, textOf } from "../chat/title";
 import {
-  allergyRemovalRequests, conversations, memoryFacts, userProfileSummary,
+  allergyRemovalRequests, conversations, memoryFacts, messages, userProfileSummary,
 } from "../db/schema";
 import type { DB } from "../db/types";
 import type { Fact, NewFact } from "./types";
@@ -11,6 +12,10 @@ export class FactNotFoundError extends Error {
 export class ConversationAccessError extends Error {
   constructor(id: string) { super(`Conversation ${id} does not belong to this user`); }
 }
+
+export interface StoredMessage { id: string; role: "user" | "assistant"; parts: unknown[] }
+export interface ConversationSummary { id: string; title: string | null; updatedAt: Date }
+export type ConversationAccess = "owner" | "missing" | "other";
 
 type Row = typeof memoryFacts.$inferSelect;
 
@@ -52,6 +57,73 @@ export function createStore(db: DB) {
     async createConversation(userId: string): Promise<string> {
       const [row] = await db.insert(conversations).values({ userId }).returning({ id: conversations.id });
       return row.id;
+    },
+
+    async conversationAccess(userId: string, id: string): Promise<ConversationAccess> {
+      const [row] = await db.select({ userId: conversations.userId }).from(conversations).where(eq(conversations.id, id));
+      if (!row) return "missing";
+      return row.userId === userId ? "owner" : "other";
+    },
+
+    /** Creates the row on first use. Throws if the id belongs to another user. */
+    async ensureConversation(userId: string, id: string): Promise<void> {
+      await db.insert(conversations).values({ id, userId }).onConflictDoNothing({ target: conversations.id });
+      if (!(await ownsConversation(userId, id))) throw new ConversationAccessError(id);
+    },
+
+    /** Conversations with at least one message (title is set by the first user message), newest first. */
+    async listConversations(userId: string): Promise<ConversationSummary[]> {
+      return db.select({ id: conversations.id, title: conversations.title, updatedAt: conversations.updatedAt })
+        .from(conversations)
+        .where(and(eq(conversations.userId, userId), isNotNull(conversations.title)))
+        .orderBy(desc(conversations.updatedAt));
+    },
+
+    /** [] when the conversation does not exist yet; null when it belongs to another user. */
+    async getMessages(userId: string, conversationId: string): Promise<StoredMessage[] | null> {
+      const [conv] = await db.select({ userId: conversations.userId }).from(conversations).where(eq(conversations.id, conversationId));
+      if (!conv) return [];
+      if (conv.userId !== userId) return null;
+      const rows = await db.select().from(messages)
+        .where(and(eq(messages.conversationId, conversationId), eq(messages.userId, userId)))
+        .orderBy(messages.createdAt);
+      return rows.map((r) => ({ id: r.id, role: r.role, parts: r.parts }));
+    },
+
+    /** Upserts by (conversation, id), bumps updatedAt, and sets the title from the first user message once. */
+    async appendMessages(userId: string, conversationId: string, msgs: StoredMessage[]): Promise<void> {
+      if (!(await ownsConversation(userId, conversationId))) throw new ConversationAccessError(conversationId);
+      const base = Date.now();
+      await db.transaction(async (tx) => {
+        for (const [i, m] of msgs.entries()) {
+          await tx.insert(messages)
+            .values({ id: m.id, conversationId, userId, role: m.role, parts: m.parts, createdAt: new Date(base + i) })
+            .onConflictDoUpdate({ target: [messages.conversationId, messages.id], set: { parts: m.parts } });
+        }
+        const firstUser = msgs.find((m) => m.role === "user");
+        const title = firstUser ? makeTitle(textOf(firstUser.parts)) : "";
+        await tx.update(conversations)
+          .set({ updatedAt: new Date(base + msgs.length), ...(title ? { title: sql`coalesce(${conversations.title}, ${title})` } : {}) })
+          .where(and(eq(conversations.id, conversationId), eq(conversations.userId, userId)));
+      });
+    },
+
+    /** Deletes the messages stored after `messageId` (used when a stored user message is resent). */
+    async deleteMessagesAfter(userId: string, conversationId: string, messageId: string): Promise<void> {
+      const [anchor] = await db.select({ createdAt: messages.createdAt }).from(messages).where(and(
+        eq(messages.conversationId, conversationId), eq(messages.userId, userId), eq(messages.id, messageId),
+      ));
+      if (!anchor) return;
+      await db.delete(messages).where(and(
+        eq(messages.conversationId, conversationId), eq(messages.userId, userId), gt(messages.createdAt, anchor.createdAt),
+      ));
+    },
+
+    async deleteConversation(userId: string, id: string): Promise<boolean> {
+      const rows = await db.delete(conversations)
+        .where(and(eq(conversations.id, id), eq(conversations.userId, userId)))
+        .returning({ id: conversations.id });
+      return rows.length > 0;
     },
 
     async activeFacts(userId: string, conversationId: string): Promise<Fact[]> {

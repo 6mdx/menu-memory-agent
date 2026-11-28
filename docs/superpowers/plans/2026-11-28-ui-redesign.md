@@ -286,7 +286,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Modify: `lib/memory/store.ts`
 - Test: `tests/conversations.test.ts`
 
-- [ ] **Step 1: Write the failing test.** Create `tests/conversations.test.ts`:
+- [x] **Step 1: Write the failing test.** Create `tests/conversations.test.ts`:
 
 ```ts
 import { randomUUID } from "node:crypto";
@@ -412,12 +412,12 @@ describe("deleteConversation", () => {
 });
 ```
 
-- [ ] **Step 2: Run it and check that it fails**
+- [x] **Step 2: Run it and check that it fails**
 
 Run: `npx vitest run tests/conversations.test.ts`
 Expected: FAIL, because `StoredMessage` and the new methods don't exist.
 
-- [ ] **Step 3: Implement.** In `lib/memory/store.ts`:
+- [x] **Step 3: Implement.** In `lib/memory/store.ts`:
 
 Replace the first four lines (the imports) with:
 
@@ -508,12 +508,12 @@ Inside the returned object, right after `createConversation`, add:
     },
 ```
 
-- [ ] **Step 4: Run it and check that it passes**
+- [x] **Step 4: Run it and check that it passes**
 
 Run: `npx vitest run tests/conversations.test.ts tests/store.test.ts`
 Expected: PASS. If the `listConversations` ordering test is flaky because two `Date.now()` values match, that means `updatedAt` collided. The `base + msgs.length` offset makes each call later than the inserts of the same call, and separate calls run in separate milliseconds in practice. If it still collides, add `await new Promise((r) => setTimeout(r, 2))` between the appends in that test only.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add lib/memory/store.ts tests/conversations.test.ts
