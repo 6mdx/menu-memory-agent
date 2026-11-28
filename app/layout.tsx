@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import "./globals.css";
-import "./legacy.css";
 
 export const metadata = {
   title: "Spice Route Kitchen",

@@ -2509,7 +2509,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Delete: `components/Chat.tsx`, `components/ChatApp.tsx`, `components/ItemCard.tsx`, `components/PreferencesPanel.tsx`, `app/legacy.css`
 - Modify: `app/layout.tsx`, `README.md`
 
-- [ ] **Step 1: Delete the replaced files**
+- [x] **Step 1: Delete the replaced files**
 
 Run: `git rm components/Chat.tsx components/ChatApp.tsx components/ItemCard.tsx components/PreferencesPanel.tsx app/legacy.css`
 
@@ -2518,7 +2518,7 @@ In `app/layout.tsx`, remove the line `import "./legacy.css";`.
 Run: `npx tsc --noEmit` and search for leftovers: `git grep -n "ChatApp\|PreferencesPanel\|ItemCard\|legacy.css"`
 Expected: no type errors, and no matches outside `docs/`.
 
-- [ ] **Step 2: Update the README.** In `README.md`, under `## Architecture`, after the bullet for `lib/agent/runTurn.ts`, add:
+- [x] **Step 2: Update the README.** In `README.md`, under `## Architecture`, after the bullet for `lib/agent/runTurn.ts`, add:
 
 ```markdown
 - `lib/chat/turnHistory.ts`: the server owns chat history. The client sends only its new message, and `/api/chat` loads stored messages, saves the user message before the turn and the reply when the stream ends (`messages` table, one row per UIMessage).
@@ -2536,7 +2536,7 @@ Under `## Limitations`, add:
 Run: `npm run typecheck`, then `npm test`, then `npm run build`
 Expected: all pass. Repeat the browser checklist from Task 12 Step 8 (items 1, 3, 6 and 8 at minimum) on the production build or the dev server, and confirm the login page renders with the new theme.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add -A components app README.md
