@@ -1824,7 +1824,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 **Files:**
 - Create: `components/chat/DishCard.tsx`
 
-- [ ] **Step 1: Implement**
+- [x] **Step 1: Implement**
 
 ```tsx
 import type { RecommendedCard } from "@/lib/agent/tools";
@@ -1899,12 +1899,12 @@ export function DishRow({ cards }: { cards: RecommendedCard[] }) {
 }
 ```
 
-- [ ] **Step 2: Verify**
+- [x] **Step 2: Verify**
 
 Run: `npm run typecheck`
 Expected: PASS. The card is checked visually in Task 12.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add components/chat/DishCard.tsx
