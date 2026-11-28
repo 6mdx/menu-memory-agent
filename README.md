@@ -1,6 +1,6 @@
 # Spice Route Kitchen: an ordering assistant that remembers you correctly
 
-**Live demo:** <LIVE_URL> · **Demo accounts:** `demo_sara` / `spice-route-demo-1`, `demo_omar` / `spice-route-demo-2` (or create your own)
+**Live demo:** <https://menu-agent.alsufyani.dev/> · **Demo accounts:** `demo_sara` / `spice-route-demo-1`, `demo_omar` / `spice-route-demo-2` (or create your own)
 
 A chat assistant for a fictional restaurant. It learns your allergies, diet, tastes, budget and spice tolerance from normal conversation, recommends only real menu items, remembers you across conversations (and never mixes you up with another user), and adapts when you change your mind.
 
