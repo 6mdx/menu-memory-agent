@@ -74,7 +74,7 @@
 - Generated: `drizzle/0001_*.sql`, `drizzle/meta/*`
 - Test: `tests/db.test.ts`
 
-- [ ] **Step 1: Write the failing test.** In `tests/db.test.ts`, add `"messages"` to the table list in the existing test, and add this test inside the same `describe`:
+- [x] **Step 1: Write the failing test.** In `tests/db.test.ts`, add `"messages"` to the table list in the existing test, and add this test inside the same `describe`:
 
 ```ts
   it("adds title and updated_at to conversations", async () => {
@@ -92,12 +92,12 @@ The list line becomes:
     for (const t of ["user", "session", "account", "verification", "conversations", "memory_facts", "user_profile_summary", "allergy_removal_requests", "chat_events", "messages"]) {
 ```
 
-- [ ] **Step 2: Run it and check that it fails**
+- [x] **Step 2: Run it and check that it fails**
 
 Run: `npx vitest run tests/db.test.ts`
 Expected: FAIL, because `messages` and `title` are missing.
 
-- [ ] **Step 3: Change the schema.** In `lib/db/schema.ts`:
+- [x] **Step 3: Change the schema.** In `lib/db/schema.ts`:
 
 Replace the import line with:
 
@@ -148,17 +148,17 @@ export const messages = pgTable("messages", {
 ]);
 ```
 
-- [ ] **Step 4: Generate the migration**
+- [x] **Step 4: Generate the migration**
 
 Run: `npm run db:generate`
 Expected: a new `drizzle/0001_<name>.sql`. Open it and check that it contains `CREATE TABLE "messages"`, `ALTER TABLE "conversations" ADD COLUMN "title"`, `ADD COLUMN "updated_at"`, `ALTER COLUMN "conversation_id" DROP NOT NULL` on `chat_events`, and dropped and re-added foreign keys with `ON DELETE set null` for `chat_events_conversation_id_*` and `memory_facts_supersedes_id_*`. No running database is needed.
 
-- [ ] **Step 5: Run the tests and check that they pass**
+- [x] **Step 5: Run the tests and check that they pass**
 
 Run: `npx vitest run tests/db.test.ts tests/ratelimit.test.ts tests/store.test.ts`
 Expected: PASS.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add lib/db/schema.ts drizzle tests/db.test.ts

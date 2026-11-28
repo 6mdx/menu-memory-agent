@@ -1,5 +1,5 @@
 import {
-  type AnyPgColumn, boolean, index, integer, jsonb, pgEnum, pgTable, real, text, timestamp, uuid,
+  type AnyPgColumn, boolean, index, integer, jsonb, pgEnum, pgTable, primaryKey, real, text, timestamp, uuid,
 } from "drizzle-orm/pg-core";
 import { FACT_TYPES } from "../memory/types";
 
@@ -57,7 +57,9 @@ export const conversations = pgTable("conversations", {
   id: uuid("id").primaryKey().defaultRandom(),
   userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
   turnCount: integer("turn_count").notNull().default(0),
+  title: text("title"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [index("conversations_user_idx").on(t.userId)]);
 
 export const factTypeEnum = pgEnum("fact_type", FACT_TYPES);
@@ -75,7 +77,7 @@ export const memoryFacts = pgTable("memory_facts", {
   scope: scopeEnum("scope").notNull(),
   conversationId: uuid("conversation_id").references(() => conversations.id, { onDelete: "cascade" }),
   status: statusEnum("status").notNull().default("active"),
-  supersedesId: uuid("supersedes_id").references((): AnyPgColumn => memoryFacts.id),
+  supersedesId: uuid("supersedes_id").references((): AnyPgColumn => memoryFacts.id, { onDelete: "set null" }),
   sourceQuote: text("source_quote").notNull(),
   confidence: real("confidence"),
   decidedBy: decidedByEnum("decided_by").notNull(),
@@ -100,6 +102,18 @@ export const allergyRemovalRequests = pgTable("allergy_removal_requests", {
 export const chatEvents = pgTable("chat_events", {
   id: uuid("id").primaryKey().defaultRandom(),
   userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
-  conversationId: uuid("conversation_id").notNull().references(() => conversations.id, { onDelete: "cascade" }),
+  conversationId: uuid("conversation_id").references(() => conversations.id, { onDelete: "set null" }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [index("chat_events_user_time_idx").on(t.userId, t.createdAt)]);
+
+export const messages = pgTable("messages", {
+  id: text("id").notNull(),
+  conversationId: uuid("conversation_id").notNull().references(() => conversations.id, { onDelete: "cascade" }),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  role: text("role").notNull().$type<"user" | "assistant">(),
+  parts: jsonb("parts").notNull().$type<unknown[]>(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  primaryKey({ columns: [t.conversationId, t.id] }),
+  index("messages_conversation_time_idx").on(t.conversationId, t.createdAt),
+]);
