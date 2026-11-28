@@ -11,10 +11,18 @@ export interface PanelFact {
 /** Facts for the drawer and the header count. Lives above the drawer so the count survives the drawer closing. */
 export function useFacts(conversationId: string, version: number) {
   const [facts, setFacts] = useState<PanelFact[]>([]);
-  const reload = useCallback(async () => {
+  const load = useCallback(async (): Promise<PanelFact[] | null> => {
     const res = await fetch(`/api/facts?conversationId=${encodeURIComponent(conversationId)}`);
-    if (res.ok) setFacts(((await res.json()) as { facts: PanelFact[] }).facts);
+    return res.ok ? ((await res.json()) as { facts: PanelFact[] }).facts : null;
   }, [conversationId]);
-  useEffect(() => { void reload(); }, [reload, version]);
+  const reload = useCallback(async () => {
+    const next = await load();
+    if (next) setFacts(next);
+  }, [load]);
+  useEffect(() => {
+    let ignore = false;
+    void load().then((next) => { if (!ignore && next) setFacts(next); }).catch(() => {});
+    return () => { ignore = true; };
+  }, [load, version]);
   return { facts, reload };
 }

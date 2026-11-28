@@ -41,7 +41,12 @@ export function MemoryDrawer({ facts, reload }: { facts: PanelFact[]; reload: ()
     const res = await fetch(`/api/facts/${f.id}`, {
       method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ [field]: value }),
     });
-    if (!res.ok) { setError(((await res.json()) as { error: string }).error); return; }
+    if (!res.ok) {
+      let message = "Could not save. Try again.";
+      try { message = ((await res.json()) as { error?: string }).error ?? message; } catch { /* non-JSON error body */ }
+      setError(message);
+      return;
+    }
     setEditing(null);
     setError(null);
     await reload();

@@ -82,7 +82,7 @@ function EmptyState({ onPick }: { onPick: (text: string) => void }) {
 }
 
 function hasVisibleContent(m: UIMessage | undefined): boolean {
-  return !!m && m.role === "assistant" && m.parts.some((p) => (p.type === "text" && p.text.length > 0) || p.type.startsWith("tool-"));
+  return !!m && m.role === "assistant" && m.parts.some((p) => (p.type === "text" && p.text.length > 0) || (p.type.startsWith("tool-") && (recommendedCardsOf(p) !== null || memoryNoteOf(p) !== null)));
 }
 
 export function MessageList({ messages, status, quickReplies, onSend }: {
