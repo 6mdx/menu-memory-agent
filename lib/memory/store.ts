@@ -98,7 +98,7 @@ export function createStore(db: DB) {
         for (const [i, m] of msgs.entries()) {
           await tx.insert(messages)
             .values({ id: m.id, conversationId, userId, role: m.role, parts: m.parts, createdAt: new Date(base + i) })
-            .onConflictDoUpdate({ target: [messages.conversationId, messages.id], set: { parts: m.parts } });
+            .onConflictDoUpdate({ target: [messages.conversationId, messages.id], set: { parts: m.parts }, setWhere: eq(messages.role, m.role) });
         }
         const firstUser = msgs.find((m) => m.role === "user");
         const title = firstUser ? makeTitle(textOf(firstUser.parts)) : "";

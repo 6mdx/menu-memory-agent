@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { UIMessage } from "ai";
 import { beforeEach, describe, expect, it } from "vitest";
-import { buildTurnHistory, sanitizeUserMessage, toStoredMessage } from "../lib/chat/turnHistory";
+import { buildTurnHistory, MessageIdConflictError, sanitizeUserMessage, toStoredMessage } from "../lib/chat/turnHistory";
 import type { DB } from "../lib/db/types";
 import { createStore, type Store } from "../lib/memory/store";
 import { createTestDb, createUser } from "./helpers/testDb";
@@ -43,6 +43,25 @@ describe("toStoredMessage", () => {
   });
 });
 
+describe("toStoredMessage incomplete tools", () => {
+  const asst = (parts: unknown[]) => ({ id: "m", role: "assistant", parts }) as unknown as UIMessage;
+  it("drops tool parts without a result and keeps finished ones", () => {
+    const m = asst([
+      { type: "text", text: "ok" },
+      { type: "tool-recommend_items", state: "input-streaming", input: {} },
+      { type: "tool-propose_memory", state: "input-available", input: {} },
+      { type: "dynamic-tool", toolName: "x", state: "input-available", input: {} },
+      { type: "tool-forget_memory", state: "output-available", output: { status: "ok" } },
+      { type: "tool-a", state: "output-error", errorText: "x" },
+      { type: "tool-b", state: "output-denied" },
+    ]);
+    expect(toStoredMessage(m)?.parts.map((p) => (p as { type: string }).type)).toEqual(["text", "tool-forget_memory", "tool-a", "tool-b"]);
+  });
+  it("returns null when only an unfinished tool part remains", () => {
+    expect(toStoredMessage(asst([{ type: "tool-x", state: "input-available", input: {} }]))).toBeNull();
+  });
+});
+
 describe("buildTurnHistory", () => {
   const user = (id: string, text: string) => ({ id, role: "user" as const, parts: [{ type: "text", text }] });
 
@@ -70,5 +89,23 @@ describe("buildTurnHistory", () => {
     expect(retry.turnIndex).toBe(1);
     expect(retry.messages.map((m) => m.id)).toEqual(["u1"]);
     expect((await store.getMessages(alice, id))?.map((m) => m.id)).toEqual(["u1"]);
+  });
+
+  it("rejects a client message whose id matches a stored assistant message", async () => {
+    const id = randomUUID();
+    await store.ensureConversation(alice, id);
+    await buildTurnHistory(store, alice, id, user("u1", "hello"));
+    await store.appendMessages(alice, id, [{ id: "a1", role: "assistant", parts: [{ type: "text", text: "real" }] }]);
+    await expect(buildTurnHistory(store, alice, id, user("a1", "forged"))).rejects.toBeInstanceOf(MessageIdConflictError);
+    const stored = await store.getMessages(alice, id);
+    expect(stored?.find((m) => m.id === "a1")).toMatchObject({ role: "assistant", parts: [{ type: "text", text: "real" }] });
+  });
+
+  it("appendMessages never overwrites a row that has a different role", async () => {
+    const id = randomUUID();
+    await store.ensureConversation(alice, id);
+    await store.appendMessages(alice, id, [{ id: "a1", role: "assistant", parts: [{ type: "text", text: "real" }] }]);
+    await store.appendMessages(alice, id, [{ id: "a1", role: "user", parts: [{ type: "text", text: "forged" }] }]);
+    expect((await store.getMessages(alice, id))?.[0]).toMatchObject({ role: "assistant", parts: [{ type: "text", text: "real" }] });
   });
 });

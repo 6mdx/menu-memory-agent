@@ -5,6 +5,13 @@ import { textOf } from "./title";
 
 const MESSAGE_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 
+/** The client sent a message id that belongs to a stored non-user message. */
+export class MessageIdConflictError extends Error {
+  constructor(id: string) { super(`Message id ${id} belongs to another role`); this.name = "MessageIdConflictError"; }
+}
+
+const FINISHED_TOOL_STATES = new Set(["output-available", "output-error", "output-denied"]);
+
 export type SanitizeResult = { ok: true; message: StoredMessage } | { ok: false; error: string };
 
 /** The client sends only its new message. Keep its id and text; drop every other part. */
@@ -27,7 +34,12 @@ export function sanitizeUserMessage(raw: unknown): SanitizeResult {
  */
 export function toStoredMessage(m: UIMessage): StoredMessage | null {
   if (m.role !== "user" && m.role !== "assistant") return null;
-  const parts = m.parts.filter((p) => p.type !== "reasoning");
+  // A tool call with no result (Stop mid-call) would make the next turn fail with MissingToolResultsError.
+  const parts = m.parts.filter((p) => {
+    if (p.type === "reasoning") return false;
+    if (p.type.startsWith("tool-") || p.type === "dynamic-tool") return FINISHED_TOOL_STATES.has(String((p as { state?: unknown }).state));
+    return true;
+  });
   if (parts.length === 0) return null;
   return { id: m.id, role: m.role, parts };
 }
@@ -41,6 +53,7 @@ export async function buildTurnHistory(store: Store, userId: string, conversatio
   const stored = await store.getMessages(userId, conversationId);
   if (stored === null) throw new ConversationAccessError(conversationId);
   const at = stored.findIndex((m) => m.id === message.id);
+  if (at !== -1 && stored[at].role !== "user") throw new MessageIdConflictError(message.id);
   const prior = at === -1 ? stored : stored.slice(0, at);
   if (at !== -1) await store.deleteMessagesAfter(userId, conversationId, message.id);
   await store.appendMessages(userId, conversationId, [message]);

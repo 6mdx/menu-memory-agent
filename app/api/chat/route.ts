@@ -5,7 +5,7 @@ import { updateProfile } from "@/lib/agent/naiveProfile";
 import { runTurn } from "@/lib/agent/runTurn";
 import { isUuid } from "@/lib/chat/ids";
 import { textOf } from "@/lib/chat/title";
-import { buildTurnHistory, sanitizeUserMessage, toStoredMessage } from "@/lib/chat/turnHistory";
+import { buildTurnHistory, MessageIdConflictError, sanitizeUserMessage, toStoredMessage } from "@/lib/chat/turnHistory";
 import { getDb } from "@/lib/db/client";
 import { ConversationAccessError } from "@/lib/memory/store";
 import { checkRateLimit } from "@/lib/ratelimit";
@@ -37,14 +37,21 @@ export async function POST(req: Request) {
   const limit = await checkRateLimit(getDb(), user.id, conversationId);
   if (!limit.ok) return Response.json({ error: limit.reason }, { status: limit.status });
 
-  const { messages, turnIndex } = await buildTurnHistory(deps.store, user.id, conversationId, parsed.message);
+  let history: Awaited<ReturnType<typeof buildTurnHistory>>;
+  try {
+    history = await buildTurnHistory(deps.store, user.id, conversationId, parsed.message);
+  } catch (err) {
+    if (err instanceof MessageIdConflictError) return Response.json({ error: "Bad request" }, { status: 400 });
+    throw err;
+  }
+  const { messages, turnIndex } = history;
 
   const result = await runTurn({
     userId: user.id,
     conversationId,
     turnIndex,
     variant: deps.variant,
-    messages: await convertToModelMessages(messages),
+    messages: await convertToModelMessages(messages, { ignoreIncompleteToolCalls: true }),
     deps,
     abortSignal: req.signal,
   });
