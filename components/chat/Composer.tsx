@@ -19,6 +19,9 @@ export function Composer({ busy, onSend, onStop, onDraftChange }: {
     const el = ref.current;
     if (!el) return;
     el.style.height = "auto";
+    // An empty box keeps its natural height: measuring it on mount, while the shell is still
+    // switching between desktop and mobile layouts, can return a stale, much taller scrollHeight.
+    if (!text) return;
     el.style.height = `${Math.min(el.scrollHeight, MAX_HEIGHT_PX)}px`;
   }, [text]);
 

@@ -118,7 +118,10 @@ export function MessageList({ messages, status, quickReplies, onSend }: {
     <div className="relative min-h-0 flex-1">
       <div ref={scroller} onScroll={onScroll} className="h-full overflow-y-auto">
         <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-6">
-          {messages.length === 0 ? <EmptyState onPick={onSend} /> : messages.map((m) => <MessageItem key={m.id} message={m} />)}
+          {messages.length === 0 ? <EmptyState onPick={onSend} /> : messages
+            // An assistant message with nothing to show yet (or after a failed turn) would be a bare avatar.
+            .filter((m) => m.role === "user" || hasVisibleContent(m))
+            .map((m) => <MessageItem key={m.id} message={m} />)}
           {showTyping && <TypingIndicator />}
           {quickReplies.length > 0 && (
             <div className="flex flex-wrap gap-2 pl-11">
