@@ -1922,7 +1922,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Create: `components/memory/useFacts.ts`, `components/memory/MemoryDrawer.tsx`
 - Rewrite: `components/chat/ConversationView.tsx`
 
-- [ ] **Step 1: `components/chat/Markdown.tsx`**
+- [x] **Step 1: `components/chat/Markdown.tsx`**
 
 ```tsx
 import ReactMarkdown from "react-markdown";
@@ -1937,7 +1937,7 @@ export function Markdown({ text }: { text: string }) {
 }
 ```
 
-- [ ] **Step 2: `components/chat/MessageList.tsx`**
+- [x] **Step 2: `components/chat/MessageList.tsx`**
 
 ```tsx
 "use client";
@@ -2083,7 +2083,7 @@ export function MessageList({ messages, status, quickReplies, onSend }: {
 
 If `ChatStatus` isn't exported from `ai` in this version, replace it with `"submitted" | "streaming" | "ready" | "error"`.
 
-- [ ] **Step 3: `components/chat/Composer.tsx`**
+- [x] **Step 3: `components/chat/Composer.tsx`**
 
 ```tsx
 "use client";
@@ -2151,7 +2151,7 @@ export function Composer({ busy, onSend, onStop, onDraftChange }: {
 }
 ```
 
-- [ ] **Step 4: `components/chat/ChatView.tsx`**
+- [x] **Step 4: `components/chat/ChatView.tsx`**
 
 ```tsx
 "use client";
@@ -2254,7 +2254,7 @@ export function ChatView({ conversationId, initialMessages, memoryCount, memoryP
 }
 ```
 
-- [ ] **Step 5: `components/memory/useFacts.ts`**
+- [x] **Step 5: `components/memory/useFacts.ts`**
 
 ```ts
 "use client";
@@ -2279,7 +2279,7 @@ export function useFacts(conversationId: string, version: number) {
 }
 ```
 
-- [ ] **Step 6: `components/memory/MemoryDrawer.tsx`** (the `PreferencesPanel` logic, restyled):
+- [x] **Step 6: `components/memory/MemoryDrawer.tsx`** (the `PreferencesPanel` logic, restyled):
 
 ```tsx
 "use client";
@@ -2413,7 +2413,7 @@ function DeleteFactButton({ fact, onConfirm }: { fact: PanelFact; onConfirm: () 
 }
 ```
 
-- [ ] **Step 7: Replace `components/chat/ConversationView.tsx`**
+- [x] **Step 7: Replace `components/chat/ConversationView.tsx`**
 
 ```tsx
 "use client";
@@ -2492,7 +2492,7 @@ Then check in the browser with the preview tool (dev server, signed in as `demo_
 8. Resize to mobile (375×812): ☰ opens Chats as a sheet, Memory opens as a right sheet, and the cards scroll sideways.
 Then reset the viewport to desktop. Read the console messages for errors and fix any before committing.
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add components/chat components/memory
