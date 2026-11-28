@@ -1801,7 +1801,7 @@ export default function ConversationError({ retry }: { error: Error & { digest?:
 }
 ```
 
-- [ ] **Step 7: Verify**
+- [x] **Step 7: Verify**
 
 Run: `npm run typecheck`, then `npm test`
 Expected: PASS. `components/ChatApp.tsx` is no longer imported anywhere, which is fine until Task 13 deletes it.
