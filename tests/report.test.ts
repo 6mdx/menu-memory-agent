@@ -1,7 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { aggregate, formatStat } from "../eval/report";
+import { aggregate, formatStat, layer2Notes } from "../eval/report";
 
 describe("report", () => {
+  it("emits no Layer 2 notes when every variant is present without notes", () => {
+    const present = { naive: {}, "structured-claude": {}, "structured-jev": {} };
+    expect(layer2Notes(present)).toBe("");
+  });
+
+  it("notes a variant's run note and a missing variant's cut", () => {
+    const out = layer2Notes({ naive: {}, "structured-claude": { note: "N" } });
+    expect(out).toContain("**structured-claude:** N");
+    expect(out).toContain("**structured-jev:** not run in Layer 2");
+    expect(out).not.toContain("**naive:**");
+    expect(out.startsWith("Notes:")).toBe(true);
+  });
+
   it("aggregates mean and range, ignoring NaN", () => {
     const a = aggregate([{ x: 0.1 }, { x: 0.3 }, { x: Number.NaN }], ["x"]);
     expect(a.x.mean).toBeCloseTo(0.2);
