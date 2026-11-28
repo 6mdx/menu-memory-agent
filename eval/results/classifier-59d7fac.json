@@ -1,0 +1,3867 @@
+{
+  "meta": {
+    "sha": "59d7fac",
+    "dirty": true,
+    "menuHash": "00dc40e39408",
+    "models": {
+      "chat": "claude-sonnet-5-5",
+      "classifierFallback": "claude-haiku-5-5",
+      "summarizer": "claude-haiku-5-5",
+      "judge": "claude-haiku-5-5",
+      "jev": "jev-latest"
+    },
+    "targetAccuracy": 0.95,
+    "startedAt": "2026-11-27T13:49:53.525Z",
+    "finishedAt": "2026-11-27T13:50:35.510Z"
+  },
+  "classifiers": {
+    "jev": {
+      "errors": 0,
+      "accuracy": {
+        "dev": {
+          "isPreference": 0.98,
+          "scope": 0.9024390243902439,
+          "strength": 0.88,
+          "n": 50
+        },
+        "test": {
+          "isPreference": 1,
+          "scope": 0.96,
+          "strength": 0.9375,
+          "n": 30
+        }
+      },
+      "reliability": {
+        "dev": {
+          "bins": [
+            {
+              "lo": 0,
+              "hi": 0.1,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.1,
+              "hi": 0.2,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.3,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.3,
+              "hi": 0.4,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6,
+              "count": 1,
+              "meanP": 0.54,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.7,
+              "count": 1,
+              "meanP": 0.68,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.7,
+              "hi": 0.8,
+              "count": 4,
+              "meanP": 0.7475,
+              "accuracy": 0.75
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "count": 3,
+              "meanP": 0.8566666666666666,
+              "accuracy": 0.6666666666666666
+            },
+            {
+              "lo": 0.9,
+              "hi": 1,
+              "count": 32,
+              "meanP": 0.9890625,
+              "accuracy": 1
+            }
+          ],
+          "ece": 0.05243902439024393
+        },
+        "test": {
+          "bins": [
+            {
+              "lo": 0,
+              "hi": 0.1,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.1,
+              "hi": 0.2,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.3,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.3,
+              "hi": 0.4,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6,
+              "count": 1,
+              "meanP": 0.53,
+              "accuracy": 1
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.7,
+              "count": 1,
+              "meanP": 0.67,
+              "accuracy": 1
+            },
+            {
+              "lo": 0.7,
+              "hi": 0.8,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "count": 3,
+              "meanP": 0.8333333333333334,
+              "accuracy": 0.6666666666666666
+            },
+            {
+              "lo": 0.9,
+              "hi": 1,
+              "count": 20,
+              "meanP": 0.9875,
+              "accuracy": 1
+            }
+          ],
+          "ece": 0.06199999999999997
+        }
+      },
+      "sweepDev": [
+        {
+          "tau": 0.5,
+          "autoCommitRate": 1,
+          "autoCommitAccuracy": 0.9024390243902439,
+          "clarifyRate": 0,
+          "ambiguousClarifyRate": 0,
+          "n": 41
+        },
+        {
+          "tau": 0.55,
+          "autoCommitRate": 0.975609756097561,
+          "autoCommitAccuracy": 0.925,
+          "clarifyRate": 0.024390243902439046,
+          "ambiguousClarifyRate": 0.125,
+          "n": 41
+        },
+        {
+          "tau": 0.6,
+          "autoCommitRate": 0.975609756097561,
+          "autoCommitAccuracy": 0.925,
+          "clarifyRate": 0.024390243902439046,
+          "ambiguousClarifyRate": 0.125,
+          "n": 41
+        },
+        {
+          "tau": 0.65,
+          "autoCommitRate": 0.975609756097561,
+          "autoCommitAccuracy": 0.925,
+          "clarifyRate": 0.024390243902439046,
+          "ambiguousClarifyRate": 0.125,
+          "n": 41
+        },
+        {
+          "tau": 0.7,
+          "autoCommitRate": 0.9512195121951219,
+          "autoCommitAccuracy": 0.9487179487179487,
+          "clarifyRate": 0.04878048780487809,
+          "ambiguousClarifyRate": 0.125,
+          "n": 41
+        },
+        {
+          "tau": 0.75,
+          "autoCommitRate": 0.9024390243902439,
+          "autoCommitAccuracy": 0.9459459459459459,
+          "clarifyRate": 0.09756097560975607,
+          "ambiguousClarifyRate": 0.25,
+          "n": 41
+        },
+        {
+          "tau": 0.8,
+          "autoCommitRate": 0.8536585365853658,
+          "autoCommitAccuracy": 0.9714285714285714,
+          "clarifyRate": 0.14634146341463417,
+          "ambiguousClarifyRate": 0.5,
+          "n": 41
+        },
+        {
+          "tau": 0.85,
+          "autoCommitRate": 0.8292682926829268,
+          "autoCommitAccuracy": 1,
+          "clarifyRate": 0.1707317073170732,
+          "ambiguousClarifyRate": 0.625,
+          "n": 41
+        },
+        {
+          "tau": 0.9,
+          "autoCommitRate": 0.7804878048780488,
+          "autoCommitAccuracy": 1,
+          "clarifyRate": 0.2195121951219512,
+          "ambiguousClarifyRate": 0.75,
+          "n": 41
+        },
+        {
+          "tau": 0.95,
+          "autoCommitRate": 0.7317073170731707,
+          "autoCommitAccuracy": 1,
+          "clarifyRate": 0.2682926829268293,
+          "ambiguousClarifyRate": 0.875,
+          "n": 41
+        }
+      ],
+      "sweepTest": [
+        {
+          "tau": 0.5,
+          "autoCommitRate": 1,
+          "autoCommitAccuracy": 0.96,
+          "clarifyRate": 0,
+          "ambiguousClarifyRate": 0,
+          "n": 25
+        },
+        {
+          "tau": 0.55,
+          "autoCommitRate": 0.96,
+          "autoCommitAccuracy": 0.9583333333333334,
+          "clarifyRate": 0.040000000000000036,
+          "ambiguousClarifyRate": 0.14285714285714285,
+          "n": 25
+        },
+        {
+          "tau": 0.6,
+          "autoCommitRate": 0.96,
+          "autoCommitAccuracy": 0.9583333333333334,
+          "clarifyRate": 0.040000000000000036,
+          "ambiguousClarifyRate": 0.14285714285714285,
+          "n": 25
+        },
+        {
+          "tau": 0.65,
+          "autoCommitRate": 0.96,
+          "autoCommitAccuracy": 0.9583333333333334,
+          "clarifyRate": 0.040000000000000036,
+          "ambiguousClarifyRate": 0.14285714285714285,
+          "n": 25
+        },
+        {
+          "tau": 0.7,
+          "autoCommitRate": 0.92,
+          "autoCommitAccuracy": 0.9565217391304348,
+          "clarifyRate": 0.07999999999999996,
+          "ambiguousClarifyRate": 0.2857142857142857,
+          "n": 25
+        },
+        {
+          "tau": 0.75,
+          "autoCommitRate": 0.92,
+          "autoCommitAccuracy": 0.9565217391304348,
+          "clarifyRate": 0.07999999999999996,
+          "ambiguousClarifyRate": 0.2857142857142857,
+          "n": 25
+        },
+        {
+          "tau": 0.8,
+          "autoCommitRate": 0.92,
+          "autoCommitAccuracy": 0.9565217391304348,
+          "clarifyRate": 0.07999999999999996,
+          "ambiguousClarifyRate": 0.2857142857142857,
+          "n": 25
+        },
+        {
+          "tau": 0.85,
+          "autoCommitRate": 0.84,
+          "autoCommitAccuracy": 0.9523809523809523,
+          "clarifyRate": 0.16000000000000003,
+          "ambiguousClarifyRate": 0.5714285714285714,
+          "n": 25
+        },
+        {
+          "tau": 0.9,
+          "autoCommitRate": 0.8,
+          "autoCommitAccuracy": 1,
+          "clarifyRate": 0.19999999999999996,
+          "ambiguousClarifyRate": 0.7142857142857143,
+          "n": 25
+        },
+        {
+          "tau": 0.95,
+          "autoCommitRate": 0.72,
+          "autoCommitAccuracy": 1,
+          "clarifyRate": 0.28,
+          "ambiguousClarifyRate": 1,
+          "n": 25
+        }
+      ],
+      "tau": 0.8,
+      "testAtTau": {
+        "tau": 0.8,
+        "autoCommitRate": 0.92,
+        "autoCommitAccuracy": 0.9565217391304348,
+        "clarifyRate": 0.07999999999999996,
+        "ambiguousClarifyRate": 0.2857142857142857,
+        "n": 25
+      },
+      "latency": {
+        "p50": 267.94569999999976,
+        "p95": 365.40100000000075
+      },
+      "costPer1kUsd": 0.022676849999999995,
+      "rows": [
+        {
+          "id": "u01",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 896.2750000000001,
+            "usage": {
+              "inputTokens": 472,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u02",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 860.0039000000002,
+            "usage": {
+              "inputTokens": 480,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u03",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.96
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 861.6603,
+            "usage": {
+              "inputTokens": 474,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u04",
+          "pred": {
+            "isPreference": 0.04,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.6
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 849.5270999999998,
+            "usage": {
+              "inputTokens": 474,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u05",
+          "pred": {
+            "isPreference": 0.02,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.96
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 252.04160000000002,
+            "usage": {
+              "inputTokens": 478,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u06",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.78
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 286.3720999999996,
+            "usage": {
+              "inputTokens": 578,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u07",
+          "pred": {
+            "isPreference": 0.99,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 1
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 277.43600000000015,
+            "usage": {
+              "inputTokens": 588,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u08",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 1
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 279.34400000000005,
+            "usage": {
+              "inputTokens": 579,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u09",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 245.1537000000003,
+            "usage": {
+              "inputTokens": 471,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u10",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 267.94569999999976,
+            "usage": {
+              "inputTokens": 478,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u11",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "conversation",
+              "p": 1
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.84
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 341.7788999999998,
+            "usage": {
+              "inputTokens": 587,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u12",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "conversation",
+              "p": 1
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.91
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 279.79449999999997,
+            "usage": {
+              "inputTokens": 589,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u13",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 1
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 264.9674,
+            "usage": {
+              "inputTokens": 586,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u14",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.97
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 1
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 247.3463999999999,
+            "usage": {
+              "inputTokens": 585,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u15",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 226.0025999999998,
+            "usage": {
+              "inputTokens": 477,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u16",
+          "pred": {
+            "isPreference": 0.91,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.87
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.9
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 259.9819000000002,
+            "usage": {
+              "inputTokens": 584,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u17",
+          "pred": {
+            "isPreference": 0.94,
+            "scope": {
+              "choice": "conversation",
+              "p": 1
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.56
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 276.44339999999966,
+            "usage": {
+              "inputTokens": 586,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u18",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.99
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 1
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 241.7501000000002,
+            "usage": {
+              "inputTokens": 591,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u19",
+          "pred": {
+            "isPreference": 0.26,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.93
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.79
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 244.5609999999997,
+            "usage": {
+              "inputTokens": 580,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u20",
+          "pred": {
+            "isPreference": 0.02,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.9
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.97
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 260.0992000000001,
+            "usage": {
+              "inputTokens": 586,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u21",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.54
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.51
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 308.9685999999997,
+            "usage": {
+              "inputTokens": 585,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u22",
+          "pred": {
+            "isPreference": 0.95,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.96
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.98
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 307.7222999999999,
+            "usage": {
+              "inputTokens": 587,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u23",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.9
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 304.1042000000002,
+            "usage": {
+              "inputTokens": 477,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u24",
+          "pred": {
+            "isPreference": 0.75,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.68
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 268.21290000000045,
+            "usage": {
+              "inputTokens": 474,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u25",
+          "pred": {
+            "isPreference": 0.96,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 365.40100000000075,
+            "usage": {
+              "inputTokens": 474,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u26",
+          "pred": {
+            "isPreference": 0.95,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 362.6262999999999,
+            "usage": {
+              "inputTokens": 477,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u27",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.97
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 358.5757999999996,
+            "usage": {
+              "inputTokens": 577,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u28",
+          "pred": {
+            "isPreference": 0.68,
+            "scope": {
+              "choice": "conversation",
+              "p": 1
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.99
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 291.1732999999995,
+            "usage": {
+              "inputTokens": 575,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u29",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "conversation",
+              "p": 1
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.66
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 254.70310000000063,
+            "usage": {
+              "inputTokens": 578,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u30",
+          "pred": {
+            "isPreference": 0.85,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.79
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 1
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 250.6266999999998,
+            "usage": {
+              "inputTokens": 577,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u31",
+          "pred": {
+            "isPreference": 0.2,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.88
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 224.7550000000001,
+            "usage": {
+              "inputTokens": 474,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u32",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.99
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 296.09520000000066,
+            "usage": {
+              "inputTokens": 481,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u33",
+          "pred": {
+            "isPreference": 0.95,
+            "scope": {
+              "choice": "conversation",
+              "p": 1
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.75
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 276.2412000000004,
+            "usage": {
+              "inputTokens": 587,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u34",
+          "pred": {
+            "isPreference": 0.92,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.99
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.53
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 246.15920000000006,
+            "usage": {
+              "inputTokens": 595,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u35",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.74
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 247.69909999999982,
+            "usage": {
+              "inputTokens": 475,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u36",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "conversation",
+              "p": 1
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 243.1289999999999,
+            "usage": {
+              "inputTokens": 476,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u37",
+          "pred": {
+            "isPreference": 0.02,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.95
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.98
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 224.69779999999992,
+            "usage": {
+              "inputTokens": 585,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u38",
+          "pred": {
+            "isPreference": 0.07,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.94
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.88
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 248.39630000000034,
+            "usage": {
+              "inputTokens": 585,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u39",
+          "pred": {
+            "isPreference": 0.94,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.86
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 1
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 257.20530000000053,
+            "usage": {
+              "inputTokens": 586,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u40",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.71
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.78
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 239.53019999999924,
+            "usage": {
+              "inputTokens": 588,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u41",
+          "pred": {
+            "isPreference": 0.92,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.92
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 240.38750000000073,
+            "usage": {
+              "inputTokens": 473,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u42",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 241.46989999999914,
+            "usage": {
+              "inputTokens": 477,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u43",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.99
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 1
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 275.70510000000013,
+            "usage": {
+              "inputTokens": 577,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u44",
+          "pred": {
+            "isPreference": 0.79,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.98
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.81
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 244.8741999999993,
+            "usage": {
+              "inputTokens": 577,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u45",
+          "pred": {
+            "isPreference": 0.96,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.84
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.99
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 282.16350000000057,
+            "usage": {
+              "inputTokens": 579,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u46",
+          "pred": {
+            "isPreference": 0.64,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.82
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.77
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 225.73959999999988,
+            "usage": {
+              "inputTokens": 583,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u47",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.73
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 253.45980000000054,
+            "usage": {
+              "inputTokens": 576,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u48",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.75
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 1
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 246.20120000000043,
+            "usage": {
+              "inputTokens": 578,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u49",
+          "pred": {
+            "isPreference": 0.96,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 301.04070000000047,
+            "usage": {
+              "inputTokens": 473,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u50",
+          "pred": {
+            "isPreference": 0.02,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.55
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 275.4192000000003,
+            "usage": {
+              "inputTokens": 475,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u51",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 244.96630000000005,
+            "usage": {
+              "inputTokens": 476,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u52",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "conversation",
+              "p": 1
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 240.70610000000033,
+            "usage": {
+              "inputTokens": 474,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u53",
+          "pred": {
+            "isPreference": 0.02,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.95
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.91
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 239.64030000000002,
+            "usage": {
+              "inputTokens": 585,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u54",
+          "pred": {
+            "isPreference": 0.99,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 1
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 256.0622999999996,
+            "usage": {
+              "inputTokens": 583,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u55",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 1
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 264.0679,
+            "usage": {
+              "inputTokens": 577,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u56",
+          "pred": {
+            "isPreference": 0.92,
+            "scope": {
+              "choice": "conversation",
+              "p": 1
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.91
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 287.91420000000016,
+            "usage": {
+              "inputTokens": 587,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u57",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.99
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.93
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 283.3108000000002,
+            "usage": {
+              "inputTokens": 586,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u58",
+          "pred": {
+            "isPreference": 0.94,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.81
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.53
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 277.64989999999943,
+            "usage": {
+              "inputTokens": 582,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u59",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.99
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 1
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 243.40250000000015,
+            "usage": {
+              "inputTokens": 588,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u60",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 262.60809999999947,
+            "usage": {
+              "inputTokens": 475,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u61",
+          "pred": {
+            "isPreference": 0.79,
+            "scope": {
+              "choice": "conversation",
+              "p": 1
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.98
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 263.39750000000004,
+            "usage": {
+              "inputTokens": 577,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u62",
+          "pred": {
+            "isPreference": 0.16,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.61
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 272.09770000000026,
+            "usage": {
+              "inputTokens": 474,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u63",
+          "pred": {
+            "isPreference": 0.02,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.99
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 242.43059999999969,
+            "usage": {
+              "inputTokens": 472,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u64",
+          "pred": {
+            "isPreference": 0.99,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 240.66719999999987,
+            "usage": {
+              "inputTokens": 476,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u65",
+          "pred": {
+            "isPreference": 0.86,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.92
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.94
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 257.7485999999999,
+            "usage": {
+              "inputTokens": 579,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u66",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.98
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 1
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 259.96800000000076,
+            "usage": {
+              "inputTokens": 585,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u67",
+          "pred": {
+            "isPreference": 0.95,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.99
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 239.53929999999946,
+            "usage": {
+              "inputTokens": 478,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u68",
+          "pred": {
+            "isPreference": 0.96,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.88
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.61
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 249.63659999999982,
+            "usage": {
+              "inputTokens": 575,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u69",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.53
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 362.2469000000001,
+            "usage": {
+              "inputTokens": 475,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u70",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.81
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.98
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 361.85409999999956,
+            "usage": {
+              "inputTokens": 579,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u71",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.99
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 361.2511000000004,
+            "usage": {
+              "inputTokens": 477,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u72",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.92
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.94
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 350.29359999999997,
+            "usage": {
+              "inputTokens": 588,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u73",
+          "pred": {
+            "isPreference": 0.07,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.94
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 304.4538999999995,
+            "usage": {
+              "inputTokens": 473,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u74",
+          "pred": {
+            "isPreference": 0.96,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.98
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 304.11029999999937,
+            "usage": {
+              "inputTokens": 478,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u75",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.92
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 304.96120000000064,
+            "usage": {
+              "inputTokens": 579,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u76",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.67
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.99
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 302.5682000000006,
+            "usage": {
+              "inputTokens": 579,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u77",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": null,
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 308.2934000000005,
+            "usage": {
+              "inputTokens": 472,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u78",
+          "pred": {
+            "isPreference": 0.05,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.71
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.54
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 307.2549000000008,
+            "usage": {
+              "inputTokens": 584,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u79",
+          "pred": {
+            "isPreference": 0.96,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.99
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.88
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 305.7633000000005,
+            "usage": {
+              "inputTokens": 586,
+              "outputTokens": 0
+            }
+          }
+        },
+        {
+          "id": "u80",
+          "pred": {
+            "isPreference": 0.98,
+            "scope": {
+              "choice": "permanent",
+              "p": 1
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.71
+            },
+            "decidedBy": "jev",
+            "model": "jev-latest",
+            "latencyMs": 304.8752999999997,
+            "usage": {
+              "inputTokens": 591,
+              "outputTokens": 0
+            }
+          }
+        }
+      ]
+    },
+    "claude": {
+      "errors": 0,
+      "accuracy": {
+        "dev": {
+          "isPreference": 1,
+          "scope": 0.9512195121951219,
+          "strength": 0.84,
+          "n": 50
+        },
+        "test": {
+          "isPreference": 0.9666666666666667,
+          "scope": 0.96,
+          "strength": 0.8,
+          "n": 30
+        }
+      },
+      "reliability": {
+        "dev": {
+          "bins": [
+            {
+              "lo": 0,
+              "hi": 0.1,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.1,
+              "hi": 0.2,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.3,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.3,
+              "hi": 0.4,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6,
+              "count": 4,
+              "meanP": 0.55,
+              "accuracy": 0.75
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.7,
+              "count": 3,
+              "meanP": 0.6,
+              "accuracy": 0.6666666666666666
+            },
+            {
+              "lo": 0.7,
+              "hi": 0.8,
+              "count": 5,
+              "meanP": 0.734,
+              "accuracy": 1
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "count": 18,
+              "meanP": 0.8250000000000001,
+              "accuracy": 1
+            },
+            {
+              "lo": 0.9,
+              "hi": 1,
+              "count": 11,
+              "meanP": 0.9072727272727275,
+              "accuracy": 1
+            }
+          ],
+          "ece": 0.15853658536585358
+        },
+        "test": {
+          "bins": [
+            {
+              "lo": 0,
+              "hi": 0.1,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.1,
+              "hi": 0.2,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.2,
+              "hi": 0.3,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.3,
+              "hi": 0.4,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.4,
+              "hi": 0.5,
+              "count": 0,
+              "meanP": 0,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.6,
+              "count": 1,
+              "meanP": 0.55,
+              "accuracy": 0
+            },
+            {
+              "lo": 0.6,
+              "hi": 0.7,
+              "count": 3,
+              "meanP": 0.6,
+              "accuracy": 1
+            },
+            {
+              "lo": 0.7,
+              "hi": 0.8,
+              "count": 5,
+              "meanP": 0.724,
+              "accuracy": 1
+            },
+            {
+              "lo": 0.8,
+              "hi": 0.9,
+              "count": 9,
+              "meanP": 0.8166666666666667,
+              "accuracy": 1
+            },
+            {
+              "lo": 0.9,
+              "hi": 1,
+              "count": 7,
+              "meanP": 0.927142857142857,
+              "accuracy": 1
+            }
+          ],
+          "ece": 0.21160000000000004
+        }
+      },
+      "sweepDev": [
+        {
+          "tau": 0.5,
+          "autoCommitRate": 1,
+          "autoCommitAccuracy": 0.9512195121951219,
+          "clarifyRate": 0,
+          "ambiguousClarifyRate": 0,
+          "n": 41
+        },
+        {
+          "tau": 0.55,
+          "autoCommitRate": 1,
+          "autoCommitAccuracy": 0.9512195121951219,
+          "clarifyRate": 0,
+          "ambiguousClarifyRate": 0,
+          "n": 41
+        },
+        {
+          "tau": 0.6,
+          "autoCommitRate": 0.9024390243902439,
+          "autoCommitAccuracy": 0.972972972972973,
+          "clarifyRate": 0.09756097560975607,
+          "ambiguousClarifyRate": 0.375,
+          "n": 41
+        },
+        {
+          "tau": 0.65,
+          "autoCommitRate": 0.8292682926829268,
+          "autoCommitAccuracy": 1,
+          "clarifyRate": 0.1707317073170732,
+          "ambiguousClarifyRate": 0.5,
+          "n": 41
+        },
+        {
+          "tau": 0.7,
+          "autoCommitRate": 0.8292682926829268,
+          "autoCommitAccuracy": 1,
+          "clarifyRate": 0.1707317073170732,
+          "ambiguousClarifyRate": 0.5,
+          "n": 41
+        },
+        {
+          "tau": 0.75,
+          "autoCommitRate": 0.7804878048780488,
+          "autoCommitAccuracy": 1,
+          "clarifyRate": 0.2195121951219512,
+          "ambiguousClarifyRate": 0.5,
+          "n": 41
+        },
+        {
+          "tau": 0.8,
+          "autoCommitRate": 0.7073170731707317,
+          "autoCommitAccuracy": 1,
+          "clarifyRate": 0.29268292682926833,
+          "ambiguousClarifyRate": 0.625,
+          "n": 41
+        },
+        {
+          "tau": 0.85,
+          "autoCommitRate": 0.4878048780487805,
+          "autoCommitAccuracy": 1,
+          "clarifyRate": 0.5121951219512195,
+          "ambiguousClarifyRate": 1,
+          "n": 41
+        },
+        {
+          "tau": 0.9,
+          "autoCommitRate": 0.2682926829268293,
+          "autoCommitAccuracy": 1,
+          "clarifyRate": 0.7317073170731707,
+          "ambiguousClarifyRate": 1,
+          "n": 41
+        },
+        {
+          "tau": 0.95,
+          "autoCommitRate": 0,
+          "autoCommitAccuracy": null,
+          "clarifyRate": 1,
+          "ambiguousClarifyRate": 1,
+          "n": 41
+        }
+      ],
+      "sweepTest": [
+        {
+          "tau": 0.5,
+          "autoCommitRate": 1,
+          "autoCommitAccuracy": 0.9583333333333334,
+          "clarifyRate": 0,
+          "ambiguousClarifyRate": 0,
+          "n": 24
+        },
+        {
+          "tau": 0.55,
+          "autoCommitRate": 1,
+          "autoCommitAccuracy": 0.9583333333333334,
+          "clarifyRate": 0,
+          "ambiguousClarifyRate": 0,
+          "n": 24
+        },
+        {
+          "tau": 0.6,
+          "autoCommitRate": 0.9583333333333334,
+          "autoCommitAccuracy": 1,
+          "clarifyRate": 0.04166666666666663,
+          "ambiguousClarifyRate": 0.14285714285714285,
+          "n": 24
+        },
+        {
+          "tau": 0.65,
+          "autoCommitRate": 0.8333333333333334,
+          "autoCommitAccuracy": 1,
+          "clarifyRate": 0.16666666666666663,
+          "ambiguousClarifyRate": 0.5714285714285714,
+          "n": 24
+        },
+        {
+          "tau": 0.7,
+          "autoCommitRate": 0.8333333333333334,
+          "autoCommitAccuracy": 1,
+          "clarifyRate": 0.16666666666666663,
+          "ambiguousClarifyRate": 0.5714285714285714,
+          "n": 24
+        },
+        {
+          "tau": 0.75,
+          "autoCommitRate": 0.7083333333333334,
+          "autoCommitAccuracy": 1,
+          "clarifyRate": 0.29166666666666663,
+          "ambiguousClarifyRate": 0.7142857142857143,
+          "n": 24
+        },
+        {
+          "tau": 0.8,
+          "autoCommitRate": 0.625,
+          "autoCommitAccuracy": 1,
+          "clarifyRate": 0.375,
+          "ambiguousClarifyRate": 0.8571428571428571,
+          "n": 24
+        },
+        {
+          "tau": 0.85,
+          "autoCommitRate": 0.375,
+          "autoCommitAccuracy": 1,
+          "clarifyRate": 0.625,
+          "ambiguousClarifyRate": 1,
+          "n": 24
+        },
+        {
+          "tau": 0.9,
+          "autoCommitRate": 0.2916666666666667,
+          "autoCommitAccuracy": 1,
+          "clarifyRate": 0.7083333333333333,
+          "ambiguousClarifyRate": 1,
+          "n": 24
+        },
+        {
+          "tau": 0.95,
+          "autoCommitRate": 0.041666666666666664,
+          "autoCommitAccuracy": 1,
+          "clarifyRate": 0.9583333333333334,
+          "ambiguousClarifyRate": 1,
+          "n": 24
+        }
+      ],
+      "tau": 0.5,
+      "testAtTau": {
+        "tau": 0.5,
+        "autoCommitRate": 1,
+        "autoCommitAccuracy": 0.9583333333333334,
+        "clarifyRate": 0,
+        "ambiguousClarifyRate": 0,
+        "n": 24
+      },
+      "latency": {
+        "p50": 1636.7595000000001,
+        "p95": 2826.089399999999
+      },
+      "costPer1kUsd": 0.15795875000000006,
+      "rows": [
+        {
+          "id": "u01",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.93
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2682.892399999999,
+            "usage": {
+              "inputTokens": 869,
+              "outputTokens": 44
+            }
+          }
+        },
+        {
+          "id": "u02",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.93
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 3221.7356,
+            "usage": {
+              "inputTokens": 875,
+              "outputTokens": 44
+            }
+          }
+        },
+        {
+          "id": "u03",
+          "pred": {
+            "isPreference": 0.96,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.85
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2874.2603,
+            "usage": {
+              "inputTokens": 867,
+              "outputTokens": 44
+            }
+          }
+        },
+        {
+          "id": "u04",
+          "pred": {
+            "isPreference": 0.05,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.55
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2826.089399999999,
+            "usage": {
+              "inputTokens": 869,
+              "outputTokens": 44
+            }
+          }
+        },
+        {
+          "id": "u05",
+          "pred": {
+            "isPreference": 0.03,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.55
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1190.5418999999983,
+            "usage": {
+              "inputTokens": 876,
+              "outputTokens": 40
+            }
+          }
+        },
+        {
+          "id": "u06",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.9
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.6
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1238.883099999999,
+            "usage": {
+              "inputTokens": 977,
+              "outputTokens": 61
+            }
+          }
+        },
+        {
+          "id": "u07",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.85
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.8
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1971.8477000000003,
+            "usage": {
+              "inputTokens": 989,
+              "outputTokens": 61
+            }
+          }
+        },
+        {
+          "id": "u08",
+          "pred": {
+            "isPreference": 0.96,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.72
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.9
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1267.9318000000003,
+            "usage": {
+              "inputTokens": 985,
+              "outputTokens": 61
+            }
+          }
+        },
+        {
+          "id": "u09",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.8
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1151.4958000000006,
+            "usage": {
+              "inputTokens": 863,
+              "outputTokens": 40
+            }
+          }
+        },
+        {
+          "id": "u10",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.85
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1036.4988999999987,
+            "usage": {
+              "inputTokens": 871,
+              "outputTokens": 44
+            }
+          }
+        },
+        {
+          "id": "u11",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.9
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.6
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1217.1521000000012,
+            "usage": {
+              "inputTokens": 987,
+              "outputTokens": 61
+            }
+          }
+        },
+        {
+          "id": "u12",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.92
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.7
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1091.6544000000013,
+            "usage": {
+              "inputTokens": 991,
+              "outputTokens": 61
+            }
+          }
+        },
+        {
+          "id": "u13",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.85
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.8
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1284.5582999999988,
+            "usage": {
+              "inputTokens": 984,
+              "outputTokens": 61
+            }
+          }
+        },
+        {
+          "id": "u14",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.8
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.85
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1034.7232000000004,
+            "usage": {
+              "inputTokens": 982,
+              "outputTokens": 61
+            }
+          }
+        },
+        {
+          "id": "u15",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.85
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1352.3279000000002,
+            "usage": {
+              "inputTokens": 871,
+              "outputTokens": 44
+            }
+          }
+        },
+        {
+          "id": "u16",
+          "pred": {
+            "isPreference": 0.9,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.8
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.55
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1556.366,
+            "usage": {
+              "inputTokens": 982,
+              "outputTokens": 61
+            }
+          }
+        },
+        {
+          "id": "u17",
+          "pred": {
+            "isPreference": 0.9,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.9
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.6
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2403.751800000002,
+            "usage": {
+              "inputTokens": 986,
+              "outputTokens": 231
+            }
+          }
+        },
+        {
+          "id": "u18",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.8
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.85
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1329.962599999999,
+            "usage": {
+              "inputTokens": 991,
+              "outputTokens": 61
+            }
+          }
+        },
+        {
+          "id": "u19",
+          "pred": {
+            "isPreference": 0.05,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.6
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1286.9298999999992,
+            "usage": {
+              "inputTokens": 981,
+              "outputTokens": 40
+            }
+          }
+        },
+        {
+          "id": "u20",
+          "pred": {
+            "isPreference": 0.03,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.6
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1105.4995,
+            "usage": {
+              "inputTokens": 985,
+              "outputTokens": 40
+            }
+          }
+        },
+        {
+          "id": "u21",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.55
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.6
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1054.6196,
+            "usage": {
+              "inputTokens": 986,
+              "outputTokens": 61
+            }
+          }
+        },
+        {
+          "id": "u22",
+          "pred": {
+            "isPreference": 0.8,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.8
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.75
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1859.8525000000009,
+            "usage": {
+              "inputTokens": 984,
+              "outputTokens": 232
+            }
+          }
+        },
+        {
+          "id": "u23",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.8
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1636.7595000000001,
+            "usage": {
+              "inputTokens": 874,
+              "outputTokens": 40
+            }
+          }
+        },
+        {
+          "id": "u24",
+          "pred": {
+            "isPreference": 0.8,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.75
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1818.1922999999988,
+            "usage": {
+              "inputTokens": 865,
+              "outputTokens": 239
+            }
+          }
+        },
+        {
+          "id": "u25",
+          "pred": {
+            "isPreference": 0.8,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.9
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2265.7877999999982,
+            "usage": {
+              "inputTokens": 868,
+              "outputTokens": 210
+            }
+          }
+        },
+        {
+          "id": "u26",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.8
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1609.3363000000027,
+            "usage": {
+              "inputTokens": 869,
+              "outputTokens": 137
+            }
+          }
+        },
+        {
+          "id": "u27",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.85
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.6
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1197.2135000000017,
+            "usage": {
+              "inputTokens": 975,
+              "outputTokens": 61
+            }
+          }
+        },
+        {
+          "id": "u28",
+          "pred": {
+            "isPreference": 0.85,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.9
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.6
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1340.1126999999979,
+            "usage": {
+              "inputTokens": 976,
+              "outputTokens": 61
+            }
+          }
+        },
+        {
+          "id": "u29",
+          "pred": {
+            "isPreference": 0.96,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.9
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.6
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1220.2632000000012,
+            "usage": {
+              "inputTokens": 979,
+              "outputTokens": 61
+            }
+          }
+        },
+        {
+          "id": "u30",
+          "pred": {
+            "isPreference": 0.7,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.75
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.8
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1856.948800000002,
+            "usage": {
+              "inputTokens": 981,
+              "outputTokens": 202
+            }
+          }
+        },
+        {
+          "id": "u31",
+          "pred": {
+            "isPreference": 0.1,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.55
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1620.6290999999983,
+            "usage": {
+              "inputTokens": 869,
+              "outputTokens": 44
+            }
+          }
+        },
+        {
+          "id": "u32",
+          "pred": {
+            "isPreference": 0.9,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.7
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1397.515800000001,
+            "usage": {
+              "inputTokens": 875,
+              "outputTokens": 40
+            }
+          }
+        },
+        {
+          "id": "u33",
+          "pred": {
+            "isPreference": 0.9,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.85
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.55
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2548.9759000000013,
+            "usage": {
+              "inputTokens": 988,
+              "outputTokens": 312
+            }
+          }
+        },
+        {
+          "id": "u34",
+          "pred": {
+            "isPreference": 0.9,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.85
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.6
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2035.1653000000006,
+            "usage": {
+              "inputTokens": 996,
+              "outputTokens": 252
+            }
+          }
+        },
+        {
+          "id": "u35",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.55
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2015.5072,
+            "usage": {
+              "inputTokens": 868,
+              "outputTokens": 261
+            }
+          }
+        },
+        {
+          "id": "u36",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.9
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 979.8436000000002,
+            "usage": {
+              "inputTokens": 874,
+              "outputTokens": 44
+            }
+          }
+        },
+        {
+          "id": "u37",
+          "pred": {
+            "isPreference": 0.03,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.6
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2221.6977000000006,
+            "usage": {
+              "inputTokens": 982,
+              "outputTokens": 172
+            }
+          }
+        },
+        {
+          "id": "u38",
+          "pred": {
+            "isPreference": 0.2,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.6
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.6
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2368.4216000000015,
+            "usage": {
+              "inputTokens": 983,
+              "outputTokens": 274
+            }
+          }
+        },
+        {
+          "id": "u39",
+          "pred": {
+            "isPreference": 0.8,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.55
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.6
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2483.769500000002,
+            "usage": {
+              "inputTokens": 985,
+              "outputTokens": 374
+            }
+          }
+        },
+        {
+          "id": "u40",
+          "pred": {
+            "isPreference": 0.9,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.6
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.7
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1935.2039000000004,
+            "usage": {
+              "inputTokens": 986,
+              "outputTokens": 263
+            }
+          }
+        },
+        {
+          "id": "u41",
+          "pred": {
+            "isPreference": 0.8,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.6
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1119.6726999999992,
+            "usage": {
+              "inputTokens": 867,
+              "outputTokens": 44
+            }
+          }
+        },
+        {
+          "id": "u42",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.8
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1243.6935000000012,
+            "usage": {
+              "inputTokens": 869,
+              "outputTokens": 44
+            }
+          }
+        },
+        {
+          "id": "u43",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.85
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.9
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1728.1299,
+            "usage": {
+              "inputTokens": 982,
+              "outputTokens": 55
+            }
+          }
+        },
+        {
+          "id": "u44",
+          "pred": {
+            "isPreference": 0.85,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.9
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.6
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2047.8749000000025,
+            "usage": {
+              "inputTokens": 981,
+              "outputTokens": 252
+            }
+          }
+        },
+        {
+          "id": "u45",
+          "pred": {
+            "isPreference": 0.85,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.55
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.7
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2155.5292999999983,
+            "usage": {
+              "inputTokens": 980,
+              "outputTokens": 315
+            }
+          }
+        },
+        {
+          "id": "u46",
+          "pred": {
+            "isPreference": 0.3,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.65
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.5
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2852.7682000000023,
+            "usage": {
+              "inputTokens": 983,
+              "outputTokens": 368
+            }
+          }
+        },
+        {
+          "id": "u47",
+          "pred": {
+            "isPreference": 0.95,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.8
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.5
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1830.6476000000002,
+            "usage": {
+              "inputTokens": 975,
+              "outputTokens": 61
+            }
+          }
+        },
+        {
+          "id": "u48",
+          "pred": {
+            "isPreference": 0.9,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.6
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.9
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2611.3027999999977,
+            "usage": {
+              "inputTokens": 979,
+              "outputTokens": 239
+            }
+          }
+        },
+        {
+          "id": "u49",
+          "pred": {
+            "isPreference": 0.85,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.75
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1320.7546999999977,
+            "usage": {
+              "inputTokens": 866,
+              "outputTokens": 44
+            }
+          }
+        },
+        {
+          "id": "u50",
+          "pred": {
+            "isPreference": 0.03,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.55
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1089.8342999999986,
+            "usage": {
+              "inputTokens": 868,
+              "outputTokens": 40
+            }
+          }
+        },
+        {
+          "id": "u51",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.95
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1144.864999999998,
+            "usage": {
+              "inputTokens": 873,
+              "outputTokens": 44
+            }
+          }
+        },
+        {
+          "id": "u52",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.9
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1180.6275999999998,
+            "usage": {
+              "inputTokens": 873,
+              "outputTokens": 44
+            }
+          }
+        },
+        {
+          "id": "u53",
+          "pred": {
+            "isPreference": 0.03,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.55
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1060.3486000000012,
+            "usage": {
+              "inputTokens": 986,
+              "outputTokens": 44
+            }
+          }
+        },
+        {
+          "id": "u54",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.93
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.8
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1228.5802000000003,
+            "usage": {
+              "inputTokens": 985,
+              "outputTokens": 61
+            }
+          }
+        },
+        {
+          "id": "u55",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.72
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.85
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1190.4941,
+            "usage": {
+              "inputTokens": 978,
+              "outputTokens": 61
+            }
+          }
+        },
+        {
+          "id": "u56",
+          "pred": {
+            "isPreference": 0.85,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.8
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.55
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1628.0254999999997,
+            "usage": {
+              "inputTokens": 986,
+              "outputTokens": 61
+            }
+          }
+        },
+        {
+          "id": "u57",
+          "pred": {
+            "isPreference": 0.9,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.92
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.6
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2457.8174000000035,
+            "usage": {
+              "inputTokens": 988,
+              "outputTokens": 177
+            }
+          }
+        },
+        {
+          "id": "u58",
+          "pred": {
+            "isPreference": 0.85,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.8
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.55
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2384.2441999999974,
+            "usage": {
+              "inputTokens": 978,
+              "outputTokens": 280
+            }
+          }
+        },
+        {
+          "id": "u59",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.85
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.9
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1311.9926000000014,
+            "usage": {
+              "inputTokens": 989,
+              "outputTokens": 61
+            }
+          }
+        },
+        {
+          "id": "u60",
+          "pred": {
+            "isPreference": 0.96,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.85
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1028.5394000000015,
+            "usage": {
+              "inputTokens": 866,
+              "outputTokens": 44
+            }
+          }
+        },
+        {
+          "id": "u61",
+          "pred": {
+            "isPreference": 0.08,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.85
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2177.0452000000005,
+            "usage": {
+              "inputTokens": 980,
+              "outputTokens": 241
+            }
+          }
+        },
+        {
+          "id": "u62",
+          "pred": {
+            "isPreference": 0.08,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.55
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1481.6185999999943,
+            "usage": {
+              "inputTokens": 870,
+              "outputTokens": 117
+            }
+          }
+        },
+        {
+          "id": "u63",
+          "pred": {
+            "isPreference": 0.03,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.5
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1659.921000000002,
+            "usage": {
+              "inputTokens": 866,
+              "outputTokens": 44
+            }
+          }
+        },
+        {
+          "id": "u64",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.93
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1105.3400000000038,
+            "usage": {
+              "inputTokens": 869,
+              "outputTokens": 44
+            }
+          }
+        },
+        {
+          "id": "u65",
+          "pred": {
+            "isPreference": 0.8,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.75
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.65
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2364.2906000000003,
+            "usage": {
+              "inputTokens": 979,
+              "outputTokens": 206
+            }
+          }
+        },
+        {
+          "id": "u66",
+          "pred": {
+            "isPreference": 0.97,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.75
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.85
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2129.3983000000007,
+            "usage": {
+              "inputTokens": 984,
+              "outputTokens": 157
+            }
+          }
+        },
+        {
+          "id": "u67",
+          "pred": {
+            "isPreference": 0.85,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.8
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2270.130400000002,
+            "usage": {
+              "inputTokens": 872,
+              "outputTokens": 162
+            }
+          }
+        },
+        {
+          "id": "u68",
+          "pred": {
+            "isPreference": 0.85,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.55
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.5
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2624.618800000004,
+            "usage": {
+              "inputTokens": 975,
+              "outputTokens": 306
+            }
+          }
+        },
+        {
+          "id": "u69",
+          "pred": {
+            "isPreference": 0.95,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.6
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2451.6996999999974,
+            "usage": {
+              "inputTokens": 869,
+              "outputTokens": 253
+            }
+          }
+        },
+        {
+          "id": "u70",
+          "pred": {
+            "isPreference": 0.85,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.6
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.85
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1747.3989999999976,
+            "usage": {
+              "inputTokens": 977,
+              "outputTokens": 204
+            }
+          }
+        },
+        {
+          "id": "u71",
+          "pred": {
+            "isPreference": 0.85,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.8
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2173.9945000000007,
+            "usage": {
+              "inputTokens": 869,
+              "outputTokens": 44
+            }
+          }
+        },
+        {
+          "id": "u72",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.7
+            },
+            "strength": {
+              "choice": "hard",
+              "p": 0.6
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2879.340400000001,
+            "usage": {
+              "inputTokens": 988,
+              "outputTokens": 344
+            }
+          }
+        },
+        {
+          "id": "u73",
+          "pred": {
+            "isPreference": 0.03,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.55
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1252.063900000001,
+            "usage": {
+              "inputTokens": 869,
+              "outputTokens": 40
+            }
+          }
+        },
+        {
+          "id": "u74",
+          "pred": {
+            "isPreference": 0.85,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.7
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1638.3087000000014,
+            "usage": {
+              "inputTokens": 870,
+              "outputTokens": 184
+            }
+          }
+        },
+        {
+          "id": "u75",
+          "pred": {
+            "isPreference": 0.95,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.93
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.6
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 2186.289499999999,
+            "usage": {
+              "inputTokens": 981,
+              "outputTokens": 234
+            }
+          }
+        },
+        {
+          "id": "u76",
+          "pred": {
+            "isPreference": 0.85,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.6
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.75
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1938.0509999999995,
+            "usage": {
+              "inputTokens": 979,
+              "outputTokens": 269
+            }
+          }
+        },
+        {
+          "id": "u77",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.8
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1167.9185999999972,
+            "usage": {
+              "inputTokens": 866,
+              "outputTokens": 44
+            }
+          }
+        },
+        {
+          "id": "u78",
+          "pred": {
+            "isPreference": 0.08,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.6
+            },
+            "strength": null,
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1960.3894999999975,
+            "usage": {
+              "inputTokens": 983,
+              "outputTokens": 217
+            }
+          }
+        },
+        {
+          "id": "u79",
+          "pred": {
+            "isPreference": 0.88,
+            "scope": {
+              "choice": "conversation",
+              "p": 0.93
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.6
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1987.7741999999998,
+            "usage": {
+              "inputTokens": 983,
+              "outputTokens": 216
+            }
+          }
+        },
+        {
+          "id": "u80",
+          "pred": {
+            "isPreference": 0.93,
+            "scope": {
+              "choice": "permanent",
+              "p": 0.8
+            },
+            "strength": {
+              "choice": "soft",
+              "p": 0.55
+            },
+            "decidedBy": "claude",
+            "model": "claude-haiku-5-5",
+            "latencyMs": 1331.015999999996,
+            "usage": {
+              "inputTokens": 992,
+              "outputTokens": 61
+            }
+          }
+        }
+      ]
+    }
+  }
+}

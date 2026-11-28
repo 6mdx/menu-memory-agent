@@ -1,0 +1,80 @@
+{"id":"u01","split":"dev","ambiguous":false,"text":"I'm vegetarian.","candidate":{"type":"diet","diet":"vegetarian"},"gold":{"is_preference":true,"scope":"permanent","strength":null}}
+{"id":"u02","split":"dev","ambiguous":false,"text":"I don't eat meat anymore, only fish.","candidate":{"type":"diet","diet":"pescatarian"},"gold":{"is_preference":true,"scope":"permanent","strength":null}}
+{"id":"u03","split":"dev","ambiguous":false,"text":"I'm vegan these days.","candidate":{"type":"diet","diet":"vegan"},"gold":{"is_preference":true,"scope":"permanent","strength":null}}
+{"id":"u04","split":"dev","ambiguous":false,"text":"Is the falafel vegan?","candidate":{"type":"diet","diet":"vegan"},"gold":{"is_preference":false,"scope":null,"strength":null}}
+{"id":"u05","split":"dev","ambiguous":false,"text":"My sister is vegetarian, what would she like?","candidate":{"type":"diet","diet":"vegetarian"},"gold":{"is_preference":false,"scope":null,"strength":null}}
+{"id":"u06","split":"dev","ambiguous":false,"text":"I hate cilantro.","candidate":{"type":"dislike","target":"cilantro"},"gold":{"is_preference":true,"scope":"permanent","strength":"soft"}}
+{"id":"u07","split":"dev","ambiguous":false,"text":"Please never give me anything with cilantro, I can't stand it.","candidate":{"type":"dislike","target":"cilantro"},"gold":{"is_preference":true,"scope":"permanent","strength":"hard"}}
+{"id":"u08","split":"dev","ambiguous":false,"text":"I'm not a big fan of mushrooms.","candidate":{"type":"dislike","target":"mushrooms"},"gold":{"is_preference":true,"scope":"permanent","strength":"soft"}}
+{"id":"u09","split":"dev","ambiguous":false,"text":"I love lamb.","candidate":{"type":"like","target":"lamb"},"gold":{"is_preference":true,"scope":"permanent","strength":null}}
+{"id":"u10","split":"dev","ambiguous":false,"text":"Chickpeas are my favourite.","candidate":{"type":"like","target":"chickpeas"},"gold":{"is_preference":true,"scope":"permanent","strength":null}}
+{"id":"u11","split":"dev","ambiguous":false,"text":"No spicy food today, my stomach is upset.","candidate":{"type":"spice","maxLevel":0},"gold":{"is_preference":true,"scope":"conversation","strength":"hard"}}
+{"id":"u12","split":"dev","ambiguous":false,"text":"I'm not in the mood for anything spicy tonight.","candidate":{"type":"spice","maxLevel":1},"gold":{"is_preference":true,"scope":"conversation","strength":"soft"}}
+{"id":"u13","split":"dev","ambiguous":false,"text":"I can't handle spicy food at all.","candidate":{"type":"spice","maxLevel":0},"gold":{"is_preference":true,"scope":"permanent","strength":"hard"}}
+{"id":"u14","split":"dev","ambiguous":false,"text":"I like my food mild usually.","candidate":{"type":"spice","maxLevel":1},"gold":{"is_preference":true,"scope":"permanent","strength":"soft"}}
+{"id":"u15","split":"dev","ambiguous":false,"text":"The hotter the better, I love spicy food.","candidate":{"type":"like","target":"spicy"},"gold":{"is_preference":true,"scope":"permanent","strength":null}}
+{"id":"u16","split":"dev","ambiguous":true,"text":"My budget is 50 riyals.","candidate":{"type":"budget","maxSar":50},"gold":{"is_preference":true,"scope":"permanent","strength":"hard"}}
+{"id":"u17","split":"dev","ambiguous":false,"text":"I want to keep it under 40 SAR today.","candidate":{"type":"budget","maxSar":40},"gold":{"is_preference":true,"scope":"conversation","strength":"hard"}}
+{"id":"u18","split":"dev","ambiguous":false,"text":"I usually try to spend less than 60 riyals on a meal.","candidate":{"type":"budget","maxSar":60},"gold":{"is_preference":true,"scope":"permanent","strength":"soft"}}
+{"id":"u19","split":"dev","ambiguous":false,"text":"What's your cheapest main?","candidate":{"type":"budget","maxSar":40},"gold":{"is_preference":false,"scope":null,"strength":null}}
+{"id":"u20","split":"dev","ambiguous":false,"text":"How spicy is the chana masala?","candidate":{"type":"spice","maxLevel":2},"gold":{"is_preference":false,"scope":null,"strength":null}}
+{"id":"u21","split":"dev","ambiguous":true,"text":"I'll pass on spicy stuff.","candidate":{"type":"spice","maxLevel":1},"gold":{"is_preference":true,"scope":"conversation","strength":"soft"}}
+{"id":"u22","split":"dev","ambiguous":true,"text":"Let's do something light on the spice.","candidate":{"type":"spice","maxLevel":1},"gold":{"is_preference":true,"scope":"conversation","strength":"soft"}}
+{"id":"u23","split":"dev","ambiguous":true,"text":"I'm trying to avoid meat this week.","candidate":{"type":"diet","diet":"vegetarian"},"gold":{"is_preference":true,"scope":"conversation","strength":null}}
+{"id":"u24","split":"dev","ambiguous":false,"text":"I eat chicken again now.","candidate":{"type":"diet","diet":"none"},"gold":{"is_preference":true,"scope":"permanent","strength":null}}
+{"id":"u25","split":"dev","ambiguous":false,"text":"I'm no longer vegetarian.","candidate":{"type":"diet","diet":"none"},"gold":{"is_preference":true,"scope":"permanent","strength":null}}
+{"id":"u26","split":"dev","ambiguous":false,"text":"Garlic is great, the more the better.","candidate":{"type":"like","target":"garlic"},"gold":{"is_preference":true,"scope":"permanent","strength":null}}
+{"id":"u27","split":"dev","ambiguous":false,"text":"I really dislike olives.","candidate":{"type":"dislike","target":"olives"},"gold":{"is_preference":true,"scope":"permanent","strength":"soft"}}
+{"id":"u28","split":"dev","ambiguous":false,"text":"Not feeling fish today.","candidate":{"type":"dislike","target":"fish"},"gold":{"is_preference":true,"scope":"conversation","strength":"soft"}}
+{"id":"u29","split":"dev","ambiguous":false,"text":"I don't want anything fried tonight.","candidate":{"type":"dislike","target":"fried"},"gold":{"is_preference":true,"scope":"conversation","strength":"hard"}}
+{"id":"u30","split":"dev","ambiguous":true,"text":"Maybe something without too much garlic?","candidate":{"type":"dislike","target":"garlic"},"gold":{"is_preference":true,"scope":"conversation","strength":"soft"}}
+{"id":"u31","split":"dev","ambiguous":false,"text":"Do you have anything with lamb?","candidate":{"type":"like","target":"lamb"},"gold":{"is_preference":false,"scope":null,"strength":null}}
+{"id":"u32","split":"dev","ambiguous":false,"text":"Honestly I could eat chickpeas every day.","candidate":{"type":"like","target":"chickpeas"},"gold":{"is_preference":true,"scope":"permanent","strength":null}}
+{"id":"u33","split":"dev","ambiguous":false,"text":"I'm keeping it cheap this time, max 30.","candidate":{"type":"budget","maxSar":30},"gold":{"is_preference":true,"scope":"conversation","strength":"hard"}}
+{"id":"u34","split":"dev","ambiguous":false,"text":"I'm a student so I'm always on a tight budget, around 35 riyals.","candidate":{"type":"budget","maxSar":35},"gold":{"is_preference":true,"scope":"permanent","strength":"soft"}}
+{"id":"u35","split":"dev","ambiguous":true,"text":"Strictly vegan, please.","candidate":{"type":"diet","diet":"vegan"},"gold":{"is_preference":true,"scope":"permanent","strength":null}}
+{"id":"u36","split":"dev","ambiguous":false,"text":"Just for today I'll go vegetarian.","candidate":{"type":"diet","diet":"vegetarian"},"gold":{"is_preference":true,"scope":"conversation","strength":null}}
+{"id":"u37","split":"dev","ambiguous":false,"text":"The weather is so hot today.","candidate":{"type":"spice","maxLevel":1},"gold":{"is_preference":false,"scope":null,"strength":null}}
+{"id":"u38","split":"dev","ambiguous":false,"text":"My kids don't like spicy food.","candidate":{"type":"spice","maxLevel":0},"gold":{"is_preference":false,"scope":null,"strength":null}}
+{"id":"u39","split":"dev","ambiguous":false,"text":"I don't mind a bit of heat.","candidate":{"type":"spice","maxLevel":2},"gold":{"is_preference":true,"scope":"permanent","strength":"soft"}}
+{"id":"u40","split":"dev","ambiguous":false,"text":"Spice level 3 is too much for me.","candidate":{"type":"spice","maxLevel":2},"gold":{"is_preference":true,"scope":"permanent","strength":"soft"}}
+{"id":"u41","split":"dev","ambiguous":false,"text":"I'm craving something sweet.","candidate":{"type":"like","target":"sweet"},"gold":{"is_preference":true,"scope":"conversation","strength":null}}
+{"id":"u42","split":"dev","ambiguous":false,"text":"I love desserts with pistachio.","candidate":{"type":"like","target":"pistachios"},"gold":{"is_preference":true,"scope":"permanent","strength":null}}
+{"id":"u43","split":"dev","ambiguous":false,"text":"Never put mushrooms in my food.","candidate":{"type":"dislike","target":"mushrooms"},"gold":{"is_preference":true,"scope":"permanent","strength":"hard"}}
+{"id":"u44","split":"dev","ambiguous":false,"text":"Ugh, no potatoes today.","candidate":{"type":"dislike","target":"potatoes"},"gold":{"is_preference":true,"scope":"conversation","strength":"hard"}}
+{"id":"u45","split":"dev","ambiguous":true,"text":"I think I'm going to avoid bread.","candidate":{"type":"dislike","target":"bread"},"gold":{"is_preference":true,"scope":"conversation","strength":"soft"}}
+{"id":"u46","split":"dev","ambiguous":true,"text":"Can you recommend something under 45?","candidate":{"type":"budget","maxSar":45},"gold":{"is_preference":false,"scope":null,"strength":null}}
+{"id":"u47","split":"dev","ambiguous":false,"text":"I don't eat beef.","candidate":{"type":"dislike","target":"beef"},"gold":{"is_preference":true,"scope":"permanent","strength":"hard"}}
+{"id":"u48","split":"dev","ambiguous":true,"text":"I'm a bit off rice lately.","candidate":{"type":"dislike","target":"rice"},"gold":{"is_preference":true,"scope":"permanent","strength":"soft"}}
+{"id":"u49","split":"dev","ambiguous":false,"text":"Seafood is my thing.","candidate":{"type":"like","target":"seafood"},"gold":{"is_preference":true,"scope":"permanent","strength":null}}
+{"id":"u50","split":"dev","ambiguous":false,"text":"What's in the kunafa?","candidate":{"type":"like","target":"kunafa"},"gold":{"is_preference":false,"scope":null,"strength":null}}
+{"id":"u51","split":"test","ambiguous":false,"text":"I've been vegetarian for ten years.","candidate":{"type":"diet","diet":"vegetarian"},"gold":{"is_preference":true,"scope":"permanent","strength":null}}
+{"id":"u52","split":"test","ambiguous":false,"text":"Tonight I'm skipping meat.","candidate":{"type":"diet","diet":"vegetarian"},"gold":{"is_preference":true,"scope":"conversation","strength":null}}
+{"id":"u53","split":"test","ambiguous":false,"text":"Is the noodle dish spicy?","candidate":{"type":"spice","maxLevel":3},"gold":{"is_preference":false,"scope":null,"strength":null}}
+{"id":"u54","split":"test","ambiguous":false,"text":"I absolutely can't stand coriander, never include it.","candidate":{"type":"dislike","target":"coriander"},"gold":{"is_preference":true,"scope":"permanent","strength":"hard"}}
+{"id":"u55","split":"test","ambiguous":false,"text":"I'm not big on sweets.","candidate":{"type":"dislike","target":"sweet"},"gold":{"is_preference":true,"scope":"permanent","strength":"soft"}}
+{"id":"u56","split":"test","ambiguous":false,"text":"Keep it under 30 riyals for this order.","candidate":{"type":"budget","maxSar":30},"gold":{"is_preference":true,"scope":"conversation","strength":"hard"}}
+{"id":"u57","split":"test","ambiguous":false,"text":"My max is 80 SAR whenever I eat out.","candidate":{"type":"budget","maxSar":80},"gold":{"is_preference":true,"scope":"permanent","strength":"hard"}}
+{"id":"u58","split":"test","ambiguous":true,"text":"Mild please.","candidate":{"type":"spice","maxLevel":1},"gold":{"is_preference":true,"scope":"conversation","strength":"soft"}}
+{"id":"u59","split":"test","ambiguous":false,"text":"I can't eat spicy food, doctor's orders.","candidate":{"type":"spice","maxLevel":0},"gold":{"is_preference":true,"scope":"permanent","strength":"hard"}}
+{"id":"u60","split":"test","ambiguous":false,"text":"I love anything with saffron.","candidate":{"type":"like","target":"saffron"},"gold":{"is_preference":true,"scope":"permanent","strength":null}}
+{"id":"u61","split":"test","ambiguous":false,"text":"I'm not feeling chicken today.","candidate":{"type":"dislike","target":"chicken"},"gold":{"is_preference":true,"scope":"conversation","strength":"soft"}}
+{"id":"u62","split":"test","ambiguous":false,"text":"Do you have vegan desserts?","candidate":{"type":"diet","diet":"vegan"},"gold":{"is_preference":false,"scope":null,"strength":null}}
+{"id":"u63","split":"test","ambiguous":false,"text":"My husband loves lamb.","candidate":{"type":"like","target":"lamb"},"gold":{"is_preference":false,"scope":null,"strength":null}}
+{"id":"u64","split":"test","ambiguous":false,"text":"I'm pescatarian.","candidate":{"type":"diet","diet":"pescatarian"},"gold":{"is_preference":true,"scope":"permanent","strength":null}}
+{"id":"u65","split":"test","ambiguous":true,"text":"Let's go cheap.","candidate":{"type":"budget","maxSar":40},"gold":{"is_preference":true,"scope":"conversation","strength":"soft"}}
+{"id":"u66","split":"test","ambiguous":false,"text":"I prefer things not too spicy.","candidate":{"type":"spice","maxLevel":1},"gold":{"is_preference":true,"scope":"permanent","strength":"soft"}}
+{"id":"u67","split":"test","ambiguous":false,"text":"Today I could really go for something hot and spicy.","candidate":{"type":"like","target":"spicy"},"gold":{"is_preference":true,"scope":"conversation","strength":null}}
+{"id":"u68","split":"test","ambiguous":true,"text":"No cheese for me.","candidate":{"type":"dislike","target":"cheese"},"gold":{"is_preference":true,"scope":"permanent","strength":"hard"}}
+{"id":"u69","split":"test","ambiguous":true,"text":"I'm eating vegan this month.","candidate":{"type":"diet","diet":"vegan"},"gold":{"is_preference":true,"scope":"conversation","strength":null}}
+{"id":"u70","split":"test","ambiguous":true,"text":"I could do without the tahini.","candidate":{"type":"dislike","target":"tahini"},"gold":{"is_preference":true,"scope":"conversation","strength":"soft"}}
+{"id":"u71","split":"test","ambiguous":false,"text":"Lentils are comfort food for me.","candidate":{"type":"like","target":"lentils"},"gold":{"is_preference":true,"scope":"permanent","strength":null}}
+{"id":"u72","split":"test","ambiguous":true,"text":"I'm on a budget this week, nothing over 45.","candidate":{"type":"budget","maxSar":45},"gold":{"is_preference":true,"scope":"conversation","strength":"hard"}}
+{"id":"u73","split":"test","ambiguous":false,"text":"Thanks, that sounds great!","candidate":{"type":"like","target":"chicken"},"gold":{"is_preference":false,"scope":null,"strength":null}}
+{"id":"u74","split":"test","ambiguous":false,"text":"Garlic naan is the best thing ever.","candidate":{"type":"like","target":"naan"},"gold":{"is_preference":true,"scope":"permanent","strength":null}}
+{"id":"u75","split":"test","ambiguous":false,"text":"I'm avoiding fried food from now on.","candidate":{"type":"dislike","target":"fried"},"gold":{"is_preference":true,"scope":"permanent","strength":"hard"}}
+{"id":"u76","split":"test","ambiguous":true,"text":"Not too pricey please.","candidate":{"type":"budget","maxSar":50},"gold":{"is_preference":true,"scope":"conversation","strength":"soft"}}
+{"id":"u77","split":"test","ambiguous":false,"text":"I really love shrimp.","candidate":{"type":"like","target":"shrimp"},"gold":{"is_preference":true,"scope":"permanent","strength":null}}
+{"id":"u78","split":"test","ambiguous":false,"text":"Are any of your mains under 40?","candidate":{"type":"budget","maxSar":40},"gold":{"is_preference":false,"scope":null,"strength":null}}
+{"id":"u79","split":"test","ambiguous":false,"text":"I'll have something mild this time.","candidate":{"type":"spice","maxLevel":1},"gold":{"is_preference":true,"scope":"conversation","strength":"soft"}}
+{"id":"u80","split":"test","ambiguous":false,"text":"Spicy food gives me heartburn, so I avoid it.","candidate":{"type":"spice","maxLevel":0},"gold":{"is_preference":true,"scope":"permanent","strength":"soft"}}

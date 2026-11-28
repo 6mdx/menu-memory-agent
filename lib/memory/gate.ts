@@ -8,7 +8,7 @@ export interface Thresholds {
   strength: number;
 }
 
-/** scope is replaced by the tau chosen on the Layer 1 dev set (Task 27). */
+/** scope = lowest tau with >= 95% auto-commit accuracy on the Layer 1 dev set (Jev). */
 export const DEFAULT_THRESHOLDS: Thresholds = { isPreference: 0.5, scope: 0.8, strength: 0.8 };
 
 export type GateDecision =
