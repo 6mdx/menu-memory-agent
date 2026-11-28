@@ -988,7 +988,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Modify: `lib/menu/schema.ts`, `lib/agent/tools.ts`
 - Test: `tests/menu.test.ts`, `tests/tools.test.ts`
 
-- [ ] **Step 1: Write the failing tests.** At the end of `tests/menu.test.ts`, add:
+- [x] **Step 1: Write the failing tests.** At the end of `tests/menu.test.ts`, add:
 
 ```ts
 import { existsSync } from "node:fs";
@@ -1026,12 +1026,12 @@ In `tests/tools.test.ts`, inside the existing `describe` for `recommend_items` (
   });
 ```
 
-- [ ] **Step 2: Run them and check that they fail**
+- [x] **Step 2: Run them and check that they fail**
 
 Run: `npx vitest run tests/menu.test.ts tests/tools.test.ts`
 Expected: FAIL. The image schema accepts anything, because the unknown key is stripped and the parse still succeeds, so the "https" and "../" assertions fail. The cards also lack `category` and `fits`.
 
-- [ ] **Step 3: Implement.** In `lib/menu/schema.ts`, add this to the `MenuItem` object after `tags`:
+- [x] **Step 3: Implement.** In `lib/menu/schema.ts`, add this to the `MenuItem` object after `tags`:
 
 ```ts
   image: z.string().regex(/^\/dishes\/[a-z0-9-]+\.(webp|jpg|png)$/).optional(),
@@ -1077,12 +1077,12 @@ export async function recommendItems(deps: ToolDeps, input: RecommendInput): Pro
 
 `enforcedFacts` already returns `[]` for `naive`, so `fits` is empty there.
 
-- [ ] **Step 4: Run the tests and check that they pass**
+- [x] **Step 4: Run the tests and check that they pass**
 
 Run: `npx vitest run tests/menu.test.ts tests/tools.test.ts tests/runTurn.test.ts`, then `npm run typecheck`
 Expected: PASS, with no type errors. `components/ItemCard.tsx` still compiles, because it only reads old fields.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add lib/menu/schema.ts lib/agent/tools.ts tests/menu.test.ts tests/tools.test.ts

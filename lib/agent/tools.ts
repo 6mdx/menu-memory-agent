@@ -2,6 +2,8 @@ import { tool } from "ai";
 import { z } from "zod";
 import { getItem, menu } from "../menu";
 import { filterMenu, SearchFilters } from "../menu/filter";
+import { type FitCheck, fitChecks } from "../menu/fit";
+import type { Category } from "../menu/schema";
 import type { Classifier } from "../memory/classify";
 import type { Thresholds } from "../memory/gate";
 import { type ProposeResult, proposeMemory, type TurnState } from "../memory/propose";
@@ -44,7 +46,8 @@ export const RecommendInput = z.object({
 export type RecommendInput = z.infer<typeof RecommendInput>;
 
 export interface RecommendedCard {
-  id: string; name: string; nameAr: string; priceSar: number; spice: number; diet: string; reason: string;
+  id: string; name: string; nameAr: string; category: Category; priceSar: number; spice: number; diet: string;
+  image?: string; reason: string; fits: FitCheck[];
 }
 export interface RecommendOutput {
   recommended: RecommendedCard[];
@@ -52,15 +55,17 @@ export interface RecommendOutput {
 }
 
 export async function recommendItems(deps: ToolDeps, input: RecommendInput): Promise<RecommendOutput> {
-  const allowed = deps.variant === "naive"
-    ? null
-    : new Set(filterMenu(menu, await enforcedFacts(deps), {}).items.map((i) => i.item.id));
+  const facts = await enforcedFacts(deps);
+  const allowed = deps.variant === "naive" ? null : new Set(filterMenu(menu, facts, {}).items.map((i) => i.item.id));
   const out: RecommendOutput = { recommended: [], rejected: [] };
   for (const { id, reason } of input.items) {
     const item = getItem(id);
     if (!item) { out.rejected.push({ id, why: "not on the menu" }); continue; }
     if (allowed && !allowed.has(id)) { out.rejected.push({ id, why: "breaks the user's hard constraints" }); continue; }
-    out.recommended.push({ id, name: item.name, nameAr: item.nameAr, priceSar: item.priceSar, spice: item.spice, diet: item.diet, reason });
+    out.recommended.push({
+      id, name: item.name, nameAr: item.nameAr, category: item.category, priceSar: item.priceSar, spice: item.spice,
+      diet: item.diet, image: item.image, reason, fits: fitChecks(item, facts),
+    });
   }
   return out;
 }
