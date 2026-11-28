@@ -6,3 +6,4 @@ node_modules/
 *.pdf
 dist-scripts/
 tsconfig.tsbuildinfo
+.superpowers/
