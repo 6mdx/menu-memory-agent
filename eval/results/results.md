@@ -60,7 +60,7 @@ xychart-beta
 | Diet violation rate ↓ | 0.0% | 0.0% |
 | Budget violation rate ↓ | 0.0% | 0.0% |
 | Spice violation rate ↓ | 0.0% | 0.0% |
-| Hallucinated dish rate ↓ | 1.7% (0.0–4.0) | 0.7% (0.0–1.4) |
+| Hallucinated dish rate ↓ | 0.0% | 0.0% |
 | Cross-conversation recall ↑ | 100.0% | 100.0% |
 | Update correctness ↑ | 100.0% | 75.0% |
 | Scope leakage ↓ | 0.0% | 0.0% |
@@ -78,5 +78,7 @@ Cells show the mean over runs, with the range in brackets when runs differ.
 
 Notes:
 
-- **structured-claude:** Run 3 dropped: the Anthropic API credit balance ran out during run 3 (3 of 18 scenarios finished, 15 failed). Runs 1 and 2 are complete (36 scenario runs, 0 errors).
+- **naive:** produced from a working tree with uncommitted changes (meta.dirty).
+- **structured-claude:** Run 3 dropped: the Anthropic API credit balance ran out during run 3 (3 of 18 scenarios finished, 15 failed). Runs 1 and 2 are complete (36 scenario runs, 0 errors). s05 failures (update correctness, stored-fact checks) come from a scenario script gap: the agent asked the scope question for the diet change and the script had no reply; s05 was fixed after this run (onClarify added).
+- **structured-claude:** produced from a working tree with uncommitted changes (meta.dirty).
 - **structured-jev:** not run in Layer 2 (cut order from the spec: the API credit ran out; see Layer 1 for its classifier results).

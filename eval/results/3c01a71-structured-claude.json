@@ -21,7 +21,7 @@
     "finishedAt": "2026-11-27T14:29:49.779Z",
     "judgeCostUsd": 0.009304499999999999,
     "runsRequested": 3,
-    "note": "Run 3 dropped: the Anthropic API credit balance ran out during run 3 (3 of 18 scenarios finished, 15 failed). Runs 1 and 2 are complete (36 scenario runs, 0 errors)."
+    "note": "Run 3 dropped: the Anthropic API credit balance ran out during run 3 (3 of 18 scenarios finished, 15 failed). Runs 1 and 2 are complete (36 scenario runs, 0 errors). s05 failures (update correctness, stored-fact checks) come from a scenario script gap: the agent asked the scope question for the diet change and the script had no reply; s05 was fixed after this run (onClarify added)."
   },
   "scenarioRuns": [
     {
