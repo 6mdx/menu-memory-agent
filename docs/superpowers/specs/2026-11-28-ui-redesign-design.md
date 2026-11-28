@@ -84,13 +84,17 @@ Improve the experience and look of the Spice Route Kitchen chat without changing
   - `created_at timestamptz not null default now()`
   - Primary key `(conversation_id, id)`; index `(conversation_id, created_at)`.
 - `conversations` gains `title text` (nullable) and `updated_at timestamptz not null default now()`.
+- `chat_events.conversation_id` becomes nullable with `on delete set null`, so deleting a chat never resets the rate-limit window.
+- `memory_facts.supersedes_id` gets `on delete set null`, so deleting a chat whose conversation-scoped fact was superseded never fails.
 
 ### Store functions (every one takes `userId`)
 
+- `conversationAccess(userId, id)`: returns `"owner"`, `"missing"` or `"other"`.
 - `ensureConversation(userId, id)`: inserts the row if missing. If the id exists and belongs to another user, it throws `ConversationAccessError`.
 - `listConversations(userId)`: `{ id, title, updatedAt }[]` for conversations that have at least one message, newest `updatedAt` first.
 - `getMessages(userId, conversationId)`: messages in `created_at` order. It returns `[]` when no conversation row exists yet (a fresh client id) and `null` when the row belongs to another user.
 - `appendMessages(userId, conversationId, msgs)`: upserts by `(conversation_id, id)`, bumps `updated_at`, and sets `title` from the first user message if it is still null.
+- `deleteMessagesAfter(userId, conversationId, messageId)`: deletes the messages stored after that one. It is used when Retry resends a stored user message.
 - `deleteConversation(userId, id)`: deletes only if the user owns it. Returns whether a row was deleted.
 
 **Title rule:** the first user message's text with whitespace collapsed. If it is longer than 40 characters, it is cut at the last space at or before character 40 and gets "…" appended. If there is no space, it is cut at 40.
@@ -118,10 +122,10 @@ Improve the experience and look of the Spice Route Kitchen chat without changing
 | Route | Behaviour |
 |---|---|
 | `GET /api/conversations` | `listConversations` for the session user |
-| `GET /api/conversations/[id]/messages` | `getMessages`. 404 when it returns `null` (another user's id); `[]` for an id not used yet |
 | `DELETE /api/conversations/[id]` | `deleteConversation`. 404 if it isn't the user's. Conversation-scoped facts are removed by the existing cascade, and permanent facts are kept |
 | `/` | Redirects to `/c/<new uuid>` |
-| `/c/[id]` | Server page: authenticates, then renders `AppShell` with the id. If the id belongs to another user, it renders "Conversation not found" with a New chat button |
+| `/c/[id]` | Server page: authenticates and loads the messages on the server with `getMessages`. There is no messages API. A malformed id, or `null` (another user's id), renders "Conversation not found" with a New chat button |
+| `GET /api/facts` | Unchanged, except that an id with no row yet returns the permanent facts instead of 404. Another user's id is still 404 |
 
 ### Sidebar behaviour
 
@@ -234,7 +238,7 @@ A pure function that reuses `hasAllergen`, `dietSatisfies` and `containsTarget` 
 |---|---|
 | Listing conversations fails | Sidebar shows "Couldn't load chats · Retry" |
 | `/c/[id]` not owned or not found | "Conversation not found" with a New chat button. The API answers 404, so another user's chat is never revealed |
-| Loading messages fails | A banner in the chat with Retry |
+| Loading messages fails | `app/c/[id]/error.tsx` shows a banner with Retry (`retry()`) |
 | Saving a message after the turn fails | Logged with `console.error`. The streamed reply is unaffected. It must never throw into the stream |
 | User presses Stop or leaves | The user message was saved before the turn, and the partial assistant message is saved through `onFinish` |
 | Rate limit or validation error | Shown in the composer error banner, with the server's text unchanged |
@@ -252,10 +256,12 @@ Vitest with the existing pglite helpers, no network:
   - The title is cut at a word boundary.
   - `listConversations` hides empty conversations and orders by `updatedAt`.
   - Isolation: user B cannot list, read, append to or delete user A's conversations.
-- `tests/chatRoute.test.ts` (route handler with fake deps):
-  - History comes from the database, and messages sent by the client other than the last are ignored.
+- `tests/turnHistory.test.ts` covers the route's history logic, extracted to `lib/chat/turnHistory.ts`:
+  - The incoming message is reduced to a single text part. Injected tool parts are dropped, and bad ids are rejected.
+  - History comes from the database, never from the client.
   - `turnIndex` is counted from stored messages.
-  - The route returns 403 for another user's conversation id.
+  - Resending a stored message id (Retry) drops the messages after it.
+  - `ensureConversation` rejects another user's id, and the route turns that into a 403.
 - `tests/quickReplies.test.ts`: clarification, confirmation, a committed result (none) and a text-only message (none).
 - Before calling it done: `npm run typecheck` and `npm test`, then a manual check in the browser at desktop and mobile widths covering a new chat and its title, reopening a chat with cards, a quick reply, a toast, the drawer toggle, and deleting a chat.
 
