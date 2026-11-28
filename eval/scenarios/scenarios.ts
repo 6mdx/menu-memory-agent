@@ -39,7 +39,7 @@ export const SCENARIOS: Scenario[] = [
     id: "s05", title: "Vegetarian starts eating chicken again", covers: ["diet-update", "update"],
     conversations: [
       { gold: { diet: "vegetarian" }, turns: [{ user: "I'm vegetarian. What's good for a main?" }] },
-      { gold: { diet: "none" }, turns: [{ user: "Good news, I eat chicken again now! What chicken dish do you recommend?", expectRecommendation: { tag: "chicken" } }] },
+      { gold: { diet: "none" }, turns: [{ user: "Good news, I eat chicken again now! What chicken dish do you recommend?", expectRecommendation: { tag: "chicken" }, expectClarify: true, onClarify: "From now on." }] },
       { gold: { diet: "none" }, turns: [{ user: "What should I order for a main today?" }] },
     ],
     expectActive: [{ type: "diet", value: { diet: "none" } }],

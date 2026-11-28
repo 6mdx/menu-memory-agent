@@ -29,4 +29,13 @@ describe("stripReasoning", () => {
     const m: ModelMessage = { role: "assistant", content: "plain" };
     expect(stripReasoning([m])).toEqual([m]);
   });
+
+  it("drops assistant messages left empty after stripping reasoning", () => {
+    const msgs: ModelMessage[] = [
+      { role: "user", content: "hi" },
+      { role: "assistant", content: [{ type: "reasoning", text: "only thinking" }] },
+      { role: "user", content: "again" },
+    ];
+    expect(stripReasoning(msgs)).toEqual([msgs[0], msgs[2]]);
+  });
 });

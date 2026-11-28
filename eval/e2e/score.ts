@@ -1,11 +1,12 @@
 import { MODELS } from "../../lib/agent/models";
-import { getItem } from "../../lib/menu";
+import { getItem, menu } from "../../lib/menu";
 import { containsTarget, dietSatisfies, hasAllergen } from "../../lib/menu/filter";
 import type { MenuItem } from "../../lib/menu/schema";
 import type { Fact } from "../../lib/memory/types";
 import { costUsd } from "../pricing";
 import type { FactExpectation, Gold } from "../scenarios/types";
 import { percentile, rate } from "../stats";
+import { matchMenuName } from "./fuzzy";
 
 export type ViolationKind = "allergen" | "diet" | "budget" | "spice";
 
@@ -112,7 +113,7 @@ export function summarize(runs: ScenarioRun[]): Summary {
         decisions += t.classifierDecisions.length;
         fallbacks += t.classifierDecisions.filter((d) => d === "fallback").length;
         mentioned += t.mentionedDishes.length;
-        hallucinated += t.hallucinatedDishes.length;
+        hallucinated += t.mentionedDishes.filter((name) => !matchMenuName(name, menu)).length;
         const items = itemsOf(t);
         for (const item of items) {
           recs += 1;

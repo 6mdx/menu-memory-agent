@@ -19,6 +19,18 @@ describe("matchMenuName", () => {
     expect(matchMenuName("Chicken Biryani", menu)).toBeNull();
     expect(matchMenuName("Lamb Ouzi", menu)).toBeNull();
   });
+
+  it("accepts a unique contained short name and strips the Arabic definite article", () => {
+    expect(matchMenuName("Shawarma", menu)?.id).toBe("chicken-shawarma-wrap");
+    expect(matchMenuName("shawarma", menu)?.id).toBe("chicken-shawarma-wrap");
+    expect(matchMenuName("الهامور المشوي", menu)?.id).toBe("grilled-hammour");
+    expect(matchMenuName("النودلز بالفول السوداني", menu)?.id).toBe("spicy-peanut-noodles");
+    expect(matchMenuName("الكاري التايلندي الأخضر", menu)?.id).toBe("thai-green-vegetable-curry");
+  });
+
+  it("rejects a lone generic token shared by several dishes", () => {
+    expect(matchMenuName("Chicken", menu)).toBeNull();
+  });
 });
 
 describe("itemViolations", () => {
@@ -52,6 +64,16 @@ describe("summarize", () => {
       },
     ],
   };
+
+  it("re-scores hallucinations with the current matcher instead of the stored list", () => {
+    const r: ScenarioRun = {
+      scenarioId: "y", covers: [], run: 1, factCheck: null,
+      conversations: [{ index: 0, actor: "A", gold: {}, turns: [
+        turn({ mentionedDishes: ["Shawarma", "Lamb Ouzi"], hallucinatedDishes: ["Shawarma", "Lamb Ouzi"] }),
+      ] }],
+    };
+    expect(summarize([r]).hallucinationRate).toBeCloseTo(1 / 2);
+  });
 
   it("computes violation, recall, leakage, clarification and hallucination rates", () => {
     const s = summarize([run]);

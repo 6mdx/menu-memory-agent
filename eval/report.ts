@@ -45,7 +45,7 @@ const ROWS: Array<[keyof Summary, string, Kind]> = [
 const VARIANT_ORDER = ["naive", "structured-claude", "structured-jev"];
 
 /** Notes for variants whose run was cut or annotated. Empty string when there is nothing to say. */
-export function layer2Notes(present: Record<string, { note?: string }>): string {
+export function layer2Notes(present: Record<string, { note?: string; dirty?: boolean }>): string {
   const lines: string[] = [];
   for (const v of VARIANT_ORDER) {
     if (!present[v]) {
@@ -53,6 +53,7 @@ export function layer2Notes(present: Record<string, { note?: string }>): string 
     } else if (present[v].note) {
       lines.push(`- **${v}:** ${present[v].note}`);
     }
+    if (present[v]?.dirty) lines.push(`- **${v}:** produced from a working tree with uncommitted changes (meta.dirty).`);
   }
   return lines.length ? `Notes:\n\n${lines.join("\n")}\n` : "";
 }
@@ -61,14 +62,14 @@ function e2eSection(sha: string): string {
   const files = readdirSync("eval/results").filter((f) => f.startsWith(`${sha}-`) && f.endsWith(".json"));
   const byVariant: Record<string, Record<keyof Summary, Stat>> = {};
   const runsByVariant: Record<string, number> = {};
-  const present: Record<string, { note?: string }> = {};
+  const present: Record<string, { note?: string; dirty?: boolean }> = {};
   for (const f of files) {
-    const data = JSON.parse(readFileSync(`eval/results/${f}`, "utf8")) as { meta: { variant: string; runs: number; note?: string }; scenarioRuns: ScenarioRun[] };
+    const data = JSON.parse(readFileSync(`eval/results/${f}`, "utf8")) as { meta: { variant: string; runs: number; note?: string; dirty?: boolean }; scenarioRuns: ScenarioRun[] };
     const runNumbers = [...new Set(data.scenarioRuns.map((r) => r.run))];
     const summaries = runNumbers.map((n) => summarize(data.scenarioRuns.filter((r) => r.run === n)));
     byVariant[data.meta.variant] = aggregate(summaries as unknown as Array<Record<keyof Summary, number>>, ROWS.map(([k]) => k));
     runsByVariant[data.meta.variant] = runNumbers.length;
-    present[data.meta.variant] = { note: data.meta.note };
+    present[data.meta.variant] = { note: data.meta.note, dirty: data.meta.dirty };
   }
   const variants = VARIANT_ORDER.filter((v) => byVariant[v]);
   if (variants.length === 0) return `_No Layer 2 results for ${sha}._\n`;

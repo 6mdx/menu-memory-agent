@@ -15,6 +15,13 @@ describe("report", () => {
     expect(out.startsWith("Notes:")).toBe(true);
   });
 
+  it("notes a variant produced from a dirty working tree", () => {
+    const out = layer2Notes({ naive: { dirty: true }, "structured-claude": { note: "N", dirty: true }, "structured-jev": {} });
+    expect(out).toContain("- **naive:** produced from a working tree with uncommitted changes (meta.dirty).");
+    expect(out).toContain("- **structured-claude:** N");
+    expect(out).toContain("- **structured-claude:** produced from a working tree with uncommitted changes (meta.dirty).");
+  });
+
   it("aggregates mean and range, ignoring NaN", () => {
     const a = aggregate([{ x: 0.1 }, { x: 0.3 }, { x: Number.NaN }], ["x"]);
     expect(a.x.mean).toBeCloseTo(0.2);
