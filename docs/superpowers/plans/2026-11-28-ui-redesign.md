@@ -693,7 +693,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 There are no unit tests for the route files, because the logic they call is tested in Tasks 3 and 4. Typecheck and the browser check in Task 13 cover the wiring.
 
-- [ ] **Step 1: Rewrite `app/api/chat/route.ts`**
+- [x] **Step 1: Rewrite `app/api/chat/route.ts`**
 
 ```ts
 import { convertToModelMessages, createIdGenerator, createUIMessageStreamResponse, toUIMessageStream } from "ai";
@@ -779,7 +779,7 @@ export async function POST(req: Request) {
 }
 ```
 
-- [ ] **Step 2: Rewrite `app/api/conversations/route.ts`** (POST is removed, because conversations are created on the first message):
+- [x] **Step 2: Rewrite `app/api/conversations/route.ts`** (POST is removed, because conversations are created on the first message):
 
 ```ts
 import { getServerDeps } from "@/lib/agent/deps";
@@ -793,7 +793,7 @@ export async function GET(req: Request) {
 }
 ```
 
-- [ ] **Step 3: Create `app/api/conversations/[id]/route.ts`**
+- [x] **Step 3: Create `app/api/conversations/[id]/route.ts`**
 
 ```ts
 import { getServerDeps } from "@/lib/agent/deps";
@@ -812,7 +812,7 @@ export async function DELETE(req: Request, { params }: Ctx) {
 }
 ```
 
-- [ ] **Step 4: Update `app/api/facts/route.ts`** so a fresh chat id returns the permanent facts. Replace the two lines from `const conversationId = ...` through the `ownsConversation` check with:
+- [x] **Step 4: Update `app/api/facts/route.ts`** so a fresh chat id returns the permanent facts. Replace the two lines from `const conversationId = ...` through the `ownsConversation` check with:
 
 ```ts
   const conversationId = new URL(req.url).searchParams.get("conversationId") ?? "";
@@ -824,12 +824,12 @@ export async function DELETE(req: Request, { params }: Ctx) {
 
 Also add `import { isUuid } from "@/lib/chat/ids";` at the top.
 
-- [ ] **Step 5: Typecheck and run the tests**
+- [x] **Step 5: Typecheck and run the tests**
 
 Run: `npm run typecheck`, then `npm test`
 Expected: no type errors, and all tests pass. `components/ChatApp.tsx` still calls `POST /api/conversations`, which is now missing. That only fails at runtime and is replaced in Task 10.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add app/api
