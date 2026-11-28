@@ -2477,6 +2477,7 @@ export function ConversationView({ conversationId, initialMessages }: { conversa
 ```
 
 - [ ] **Step 8: Verify**
+  > Browser run 2026-11-28 (demo_sara, dev server): items 3, 6, 7, 8, Shift+Enter/Enter, Retry banner, sign-out and the login theme pass; no server errors. Items 1, 2, 4 and the Stop half of 5 could not run: the Anthropic API key has no credit, so no model reply streams. Re-run them once the key is funded.
 
 Run: `npm run typecheck`, then `npm test`
 Expected: PASS.
@@ -2532,6 +2533,7 @@ Under `## Limitations`, add:
 ```
 
 - [ ] **Step 3: Final verification**
+  > Browser run 2026-11-28 (demo_sara, dev server): items 3, 6, 7, 8, Shift+Enter/Enter, Retry banner, sign-out and the login theme pass; no server errors. Items 1, 2, 4 and the Stop half of 5 could not run: the Anthropic API key has no credit, so no model reply streams. Re-run them once the key is funded.
 
 Run: `npm run typecheck`, then `npm test`, then `npm run build`
 Expected: all pass. Repeat the browser checklist from Task 12 Step 8 (items 1, 3, 6 and 8 at minimum) on the production build or the dev server, and confirm the login page renders with the new theme.
