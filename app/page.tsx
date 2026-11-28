@@ -1,12 +1,9 @@
-import { headers } from "next/headers";
+import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
-import { ChatApp } from "@/components/ChatApp";
-import { getSessionUser } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
-export default async function Home() {
-  const user = await getSessionUser(await headers());
-  if (!user) redirect("/login");
-  return <ChatApp username={user.username} />;
+/** A new chat gets a fresh id; nothing is stored until the first message. Auth is checked in app/c/layout.tsx. */
+export default function Home() {
+  redirect(`/c/${randomUUID()}`);
 }

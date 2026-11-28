@@ -1468,7 +1468,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Create: `components/shell/useIsDesktop.ts`, `components/shell/ShellContext.tsx`, `components/shell/AppShell.tsx`, `components/shell/ConversationSidebar.tsx`
 - Create (temporary stub, replaced in Task 12): `components/chat/ConversationView.tsx`
 
-- [ ] **Step 1: `components/shell/useIsDesktop.ts`**
+- [x] **Step 1: `components/shell/useIsDesktop.ts`**
 
 ```ts
 "use client";
@@ -1489,7 +1489,7 @@ export function useIsDesktop(): boolean {
 }
 ```
 
-- [ ] **Step 2: `components/shell/ShellContext.tsx`**
+- [x] **Step 2: `components/shell/ShellContext.tsx`**
 
 ```tsx
 "use client";
@@ -1511,7 +1511,7 @@ export function useShell(): Shell {
 }
 ```
 
-- [ ] **Step 3: `components/shell/ConversationSidebar.tsx`**
+- [x] **Step 3: `components/shell/ConversationSidebar.tsx`**
 
 ```tsx
 "use client";
@@ -1650,7 +1650,7 @@ function ConversationRow({ title, active, onOpen, onDelete }: { title: string; a
 }
 ```
 
-- [ ] **Step 4: `components/shell/AppShell.tsx`**
+- [x] **Step 4: `components/shell/AppShell.tsx`**
 
 ```tsx
 "use client";
@@ -1697,7 +1697,7 @@ export function AppShell({ username, children }: { username: string; children: R
 }
 ```
 
-- [ ] **Step 5: Temporary `components/chat/ConversationView.tsx`** (Task 12 replaces it). It is a placeholder so the shell and routing can be checked on their own. Chatting is unavailable between Task 10 and Task 12:
+- [x] **Step 5: Temporary `components/chat/ConversationView.tsx`** (Task 12 replaces it). It is a placeholder so the shell and routing can be checked on their own. Chatting is unavailable between Task 10 and Task 12:
 
 ```tsx
 "use client";
@@ -1713,7 +1713,7 @@ export function ConversationView({ conversationId, initialMessages }: { conversa
 }
 ```
 
-- [ ] **Step 6: Pages.** Rewrite `app/page.tsx`:
+- [x] **Step 6: Pages.** Rewrite `app/page.tsx`:
 
 ```tsx
 import { randomUUID } from "node:crypto";
@@ -1808,7 +1808,7 @@ Expected: PASS. `components/ChatApp.tsx` is no longer imported anywhere, which i
 
 Then check in the browser. Start the dev server with the preview tool (configuration `dev`: `npm run dev`, port 3000, in `.claude/launch.json`; create it if it's missing) and sign in as `demo_sara` from `scripts/seed.ts`. Check that `/` redirects to `/c/<uuid>`, the sidebar shows the brand, New chat and the user menu, the placeholder view renders, and Sign out works.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add app/page.tsx app/c components/shell components/chat/ConversationView.tsx
