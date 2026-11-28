@@ -530,7 +530,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Create: `lib/chat/turnHistory.ts`
 - Test: `tests/turnHistory.test.ts`
 
-- [ ] **Step 1: Write the failing test.** Create `tests/turnHistory.test.ts`:
+- [x] **Step 1: Write the failing test.** Create `tests/turnHistory.test.ts`:
 
 ```ts
 import { randomUUID } from "node:crypto";
@@ -609,12 +609,12 @@ describe("buildTurnHistory", () => {
 });
 ```
 
-- [ ] **Step 2: Run it and check that it fails**
+- [x] **Step 2: Run it and check that it fails**
 
 Run: `npx vitest run tests/turnHistory.test.ts`
 Expected: FAIL, because the module isn't found.
 
-- [ ] **Step 3: Implement.** Create `lib/chat/turnHistory.ts`:
+- [x] **Step 3: Implement.** Create `lib/chat/turnHistory.ts`:
 
 ```ts
 import type { UIMessage } from "ai";
@@ -668,12 +668,12 @@ export async function buildTurnHistory(store: Store, userId: string, conversatio
 }
 ```
 
-- [ ] **Step 4: Run it and check that it passes**
+- [x] **Step 4: Run it and check that it passes**
 
 Run: `npx vitest run tests/turnHistory.test.ts`
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add lib/chat/turnHistory.ts tests/turnHistory.test.ts
