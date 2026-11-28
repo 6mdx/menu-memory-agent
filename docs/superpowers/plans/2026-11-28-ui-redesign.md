@@ -1291,9 +1291,9 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Create: `app/legacy.css`
 - Modify: `app/layout.tsx`, `app/login/page.tsx`, `package.json`
 
-- [ ] **Step 1: Keep the old styles working.** Create `app/legacy.css` with the **exact current contents** of `app/globals.css` (copy the file: `cp app/globals.css app/legacy.css`). Task 13 deletes it.
+- [x] **Step 1: Keep the old styles working.** Create `app/legacy.css` with the **exact current contents** of `app/globals.css` (copy the file: `cp app/globals.css app/legacy.css`). Task 13 deletes it.
 
-- [ ] **Step 2: Install Tailwind**
+- [x] **Step 2: Install Tailwind**
 
 Run: `npm install -D tailwindcss @tailwindcss/postcss @tailwindcss/typography`
 
@@ -1309,18 +1309,18 @@ export default config;
 
 Replace `app/globals.css` with a single line, `@import "tailwindcss";`, so the shadcn CLI detects Tailwind v4.
 
-- [ ] **Step 3: Initialise shadcn/ui (Radix base)**
+- [x] **Step 3: Initialise shadcn/ui (Radix base)**
 
 Run: `npx shadcn@latest init -t next -b radix --no-monorepo --no-rtl -y`
 If it asks for a style, preset or base colour, accept the default (Neutral). Expected: `components.json` and `lib/utils.ts` (exporting `cn`) are created, and `clsx`, `tailwind-merge`, `class-variance-authority`, `lucide-react` and `radix-ui` (or `@radix-ui/*`) are installed. It may also install `tw-animate-css` and rewrite `app/globals.css`, which is fine because Step 5 replaces that file.
 
-- [ ] **Step 4: Add the components**
+- [x] **Step 4: Add the components**
 
 Run: `npx shadcn@latest add button input textarea sheet badge tooltip sonner dropdown-menu skeleton alert-dialog -y`
 Then: `npm install react-markdown`
 Expected: files in `components/ui/`, plus `sonner` and `next-themes` installed.
 
-- [ ] **Step 5: Write the theme.** Replace `app/globals.css`. Keep only the `@import` lines for packages that are now in `package.json`: drop `tw-animate-css` if Step 3 didn't install it, and drop `shadcn/tailwind.css` if Step 3 didn't add that import.
+- [x] **Step 5: Write the theme.** Replace `app/globals.css`. Keep only the `@import` lines for packages that are now in `package.json`: drop `tw-animate-css` if Step 3 didn't install it, and drop `shadcn/tailwind.css` if Step 3 didn't add that import.
 
 ```css
 @import "tailwindcss";
@@ -1408,14 +1408,14 @@ Expected: files in `components/ui/`, plus `sonner` and `next-themes` installed.
 
 If `shadcn add` generated `components/ui/*` that refer to tokens missing above (for example `--color-chart-*`), they are unused by this plan and can stay undefined.
 
-- [ ] **Step 6: Wire the CSS.** In `app/layout.tsx`, replace `import "./globals.css";` with:
+- [x] **Step 6: Wire the CSS.** In `app/layout.tsx`, replace `import "./globals.css";` with:
 
 ```ts
 import "./globals.css";
 import "./legacy.css";
 ```
 
-- [ ] **Step 7: Restyle the login page.** Replace the `return (...)` block of `app/login/page.tsx` and add the imports:
+- [x] **Step 7: Restyle the login page.** Replace the `return (...)` block of `app/login/page.tsx` and add the imports:
 
 ```tsx
 import { Button } from "@/components/ui/button";
@@ -1444,12 +1444,12 @@ import { Input } from "@/components/ui/input";
   );
 ```
 
-- [ ] **Step 8: Verify**
+- [x] **Step 8: Verify**
 
 Run: `npm run typecheck`, then `npm test`, then `npm run build`
 Expected: all pass, and the build compiles the CSS without errors. If the build fails on an `@import` it can't resolve, remove that import line (see Step 5).
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add -A postcss.config.mjs components.json lib/utils.ts components/ui app/globals.css app/legacy.css app/layout.tsx app/login/page.tsx package.json package-lock.json
