@@ -848,7 +848,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 Useful menu facts: `falafel-plate` is vegan, 26 SAR, spice 0, contains sesame, and its ingredients include cilantro. `chili-paneer-bites` is vegetarian, 34 SAR, spice 2, with dairy and soy, and is tagged `cheese` and `spicy`. `harissa-shrimp` has diet `none`, 42 SAR, spice 2, shellfish.
 
-- [ ] **Step 1: Write the failing test.** Create `tests/fit.test.ts`:
+- [x] **Step 1: Write the failing test.** Create `tests/fit.test.ts`:
 
 ```ts
 import { describe, expect, it } from "vitest";
@@ -915,12 +915,12 @@ describe("fitChecks", () => {
 });
 ```
 
-- [ ] **Step 2: Run it and check that it fails**
+- [x] **Step 2: Run it and check that it fails**
 
 Run: `npx vitest run tests/fit.test.ts`
 Expected: FAIL, because the module isn't found.
 
-- [ ] **Step 3: Implement.** Create `lib/menu/fit.ts`:
+- [x] **Step 3: Implement.** Create `lib/menu/fit.ts`:
 
 ```ts
 import { allergenLabel, type Fact } from "../memory/types";
@@ -966,12 +966,12 @@ export function fitChecks(item: MenuItem, facts: Fact[]): FitCheck[] {
 }
 ```
 
-- [ ] **Step 4: Run it and check that it passes**
+- [x] **Step 4: Run it and check that it passes**
 
 Run: `npx vitest run tests/fit.test.ts`
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add lib/menu/fit.ts tests/fit.test.ts
