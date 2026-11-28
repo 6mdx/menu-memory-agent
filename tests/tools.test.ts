@@ -57,6 +57,18 @@ describe("recommend_items", () => {
     expect(r.recommended).toEqual([]);
     expect(r.rejected[0].why).toMatch(/hard constraints/);
   });
+
+  it("adds category, image and fit checks to each card", async () => {
+    await proposeMemory(deps(), { type: "allergy", action: "add", allergen: "peanut", source_quote: "I'm allergic to peanuts" });
+    const out = await recommendItems(deps(), { items: [{ id: "falafel-plate", reason: "crispy" }] });
+    expect(out.recommended[0]).toMatchObject({ id: "falafel-plate", category: "starter", fits: [{ ok: true, label: "No peanut" }] });
+    expect(out.recommended[0].image).toBeUndefined();
+  });
+
+  it("gives no fit checks in the naive variant", async () => {
+    const out = await recommendItems(deps({ variant: "naive" }), { items: [{ id: "falafel-plate", reason: "crispy" }] });
+    expect(out.recommended[0].fits).toEqual([]);
+  });
 });
 
 describe("forget_memory isolation", () => {

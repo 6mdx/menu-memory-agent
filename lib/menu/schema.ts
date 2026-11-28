@@ -25,6 +25,7 @@ export const MenuItem = z.object({
   ingredients: z.array(z.string().min(1)).min(1),
   allergens: z.array(Allergen),
   tags: z.array(z.string()),
+  image: z.string().regex(/^\/dishes\/[a-z0-9-]+\.(webp|jpg|png)$/).optional(),
 });
 export type MenuItem = z.infer<typeof MenuItem>;
 

@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { menu, getItem, menuHash } from "../lib/menu";
+import { MenuItem } from "../lib/menu/schema";
 
 const LEXICON: Record<string, string[]> = {
   "wheat pita": ["gluten"], tahini: ["sesame"], walnuts: ["tree_nut"], breadcrumbs: ["gluten"],
@@ -68,5 +71,17 @@ describe("menu", () => {
 
   it("exposes a stable short hash", () => {
     expect(menuHash).toMatch(/^[0-9a-f]{12}$/);
+  });
+});
+
+describe("menu images", () => {
+  it("only allows /dishes/<id>.(webp|jpg|png) paths", () => {
+    expect(MenuItem.safeParse({ ...menu[0], image: "/dishes/hummus-pita.webp" }).success).toBe(true);
+    expect(MenuItem.safeParse({ ...menu[0], image: "https://example.com/x.png" }).success).toBe(false);
+    expect(MenuItem.safeParse({ ...menu[0], image: "/dishes/../secret.png" }).success).toBe(false);
+  });
+
+  it("every image that is set exists under public/", () => {
+    for (const item of menu) if (item.image) expect(existsSync(join("public", item.image)), item.image).toBe(true);
   });
 });

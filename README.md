@@ -31,6 +31,8 @@ Browser ── Better Auth cookie ──▶ /api/chat ── runTurn(userId, con
 - `lib/memory/rules.ts`: deterministic conflict rules and scope precedence. No model decides whether two facts contradict.
 - `lib/memory/store.ts`: every query takes `userId`; no tool accepts one.
 - `lib/agent/runTurn.ts`: shared by the API route and the eval harness.
+- `lib/chat/turnHistory.ts`: the server owns chat history. The client sends only its new message, and `/api/chat` loads stored messages, saves the user message before the turn and the reply when the stream ends (`messages` table, one row per UIMessage).
+- `lib/menu/fit.ts`: pure `fitChecks()` behind each card's "Why it fits you" band, computed when `recommend_items` runs, never by the model.
 
 ## Key decisions
 
@@ -115,4 +117,5 @@ Or run everything in Docker: `docker compose up --build`.
 - Cost figures ignore prompt-cache discounts (upper bound).
 - No end-of-conversation extraction sweep; a preference the model fails to propose is lost (measured as recall).
 - Layer 2 is incomplete (2 runs for structured-claude, no structured-jev run), and the s05 fix has not been rerun.
+- Dish images are category placeholders. Set `image: "/dishes/<id>.webp"` in `menu.json` and add the file under `public/dishes/` to use a photo.
 - Single instance: migrations run at start-up.
